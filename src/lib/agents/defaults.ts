@@ -559,6 +559,48 @@ export const DEXTER_FINANCIAL_TOOLS = [
   "reports_pp_milestones",
 ];
 
+/** Live job questions: budget/margin, costs, what-if, bills, team workload (job-tools.ts). */
+export const DEXTER_JOB_TOOLS = [
+  "jobtread_job_budget",
+  "jobtread_job_costs",
+  "jobtread_what_if",
+  "jobtread_vendor_bills",
+  "jobtread_team_workload",
+];
+
+/** Routing hints added with the job tools so Baxter hands these questions to Dexter. */
+export const DEXTER_JOB_KEYWORDS = [
+  "profit margin",
+  "margin",
+  "permit costs",
+  // Not bare "budget": "What is his budget?" is a customer's PEM NEAT budget, not a job's.
+  "budgeted",
+  "what if",
+  "goes up",
+  "bill",
+  "bills",
+  "been paid",
+  "purchase order",
+  "overworked",
+  "bottleneck",
+  "timecard",
+  "timecards",
+  "hours logged",
+  "workload",
+];
+
+export const DEXTER_JOB_EXAMPLES = [
+  "What are the permit costs for the Kelley job?",
+  "What is the profit margin on the Kelley project?",
+  "What happens to the margin on the Kelley job if framing goes up 10%?",
+  "Has the concrete bill for the Kelley project been paid?",
+  "Has the foundation bill been paid on Otlans?",
+  "Who on the team is overworked right now?",
+  "Which person is the bottleneck based on timecards?",
+  "How many hours did Rebecca log last week?",
+  "What's the budgeted cost vs committed cost on Acton Internal?",
+];
+
 export const DEXTER_TOOLS = [
   "reports_list_fields",
   "reports_preview",
@@ -578,6 +620,7 @@ export const DEXTER_TOOLS = [
   ...DEXTER_ENGINE_TOOLS,
   ...DEXTER_PRESENTATION_TOOLS,
   ...DEXTER_FINANCIAL_TOOLS,
+  ...DEXTER_JOB_TOOLS,
 ];
 
 export const DEXTER_LIMITS_V1 = {
@@ -623,7 +666,7 @@ export const DEXTER_DEFAULT_CONFIG: AgentConfig = agentConfigSchema.parse({
   delegation: {
     acceptsDelegation: true,
     specialization:
-      "JobTread reporting and construction business intelligence: building and editing dashboards, charts, and tables; counts, groupings, and comparisons across jobs, phases, project managers, models, square footage, and custom fields; Product Library model comparisons.",
+      "JobTread reporting and construction business intelligence: building and editing dashboards, charts, and tables; counts, groupings, and comparisons across jobs, phases, project managers, models, square footage, and custom fields; Product Library model comparisons; live answers about one job's budget, costs, margin, what-if cost changes, and vendor bill payment status; team workload from JobTread timecards.",
     supportedTasks: [
       "Create a report or dashboard from JobTread data",
       "Edit an existing report through conversation",
@@ -653,6 +696,7 @@ export const DEXTER_DEFAULT_CONFIG: AgentConfig = agentConfigSchema.parse({
       "Show the PP#1–PP#10 schedule for each project.",
       "What changed in our financials since last Monday?",
       "Build a report of unpaid invoices by job.",
+      ...DEXTER_JOB_EXAMPLES,
     ],
     negativeExamples: [
       "What is our new employee onboarding process?",
@@ -688,11 +732,12 @@ export const DEXTER_DEFAULT_CONFIG: AgentConfig = agentConfigSchema.parse({
       "ask dexter",
       "dexter",
       "kpi",
+      ...DEXTER_JOB_KEYWORDS,
     ],
     escalationRules:
       "Missing or unmapped fields go to an administrator to map in Reports → Data settings.",
     requiredKnowledgeCategories: [],
-    allowPublicChannelResults: false,
+    allowPublicChannelResults: true,
     sensitivity: "internal",
   },
   tools: {

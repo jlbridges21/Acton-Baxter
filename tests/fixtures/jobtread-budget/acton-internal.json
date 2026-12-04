@@ -1,0 +1,2496 @@
+{
+  "groups": [
+    {
+      "id": "22PifjsFh7tR",
+      "name": "ADU Base Cost - B 748-A-1",
+      "parentId": null,
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFh7tS",
+      "name": "Project Management & Site Supervision",
+      "parentId": "22PifjsFh7tR",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFh7tY",
+      "name": "Admin & PreCon",
+      "parentId": "22PifjsFh7tR",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUmu",
+      "name": "Site Setup",
+      "parentId": "22PifjsFh7tR",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUn2",
+      "name": "Foundation",
+      "parentId": "22PifjsFh7tR",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUn5",
+      "name": "Framing",
+      "parentId": "22PifjsFh7tR",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUn8",
+      "name": "Insulation",
+      "parentId": "22PifjsFh7tR",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUnA",
+      "name": "Roofing",
+      "parentId": "22PifjsFh7tR",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUnD",
+      "name": "Windows",
+      "parentId": "22PifjsFh7tR",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUnK",
+      "name": "Doors",
+      "parentId": "22PifjsFh7tR",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUnb",
+      "name": "Finishes",
+      "parentId": "22PifjsFh7tR",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUnu",
+      "name": "Cabinets and Countertops",
+      "parentId": "22PifjsFh7tR",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUp3",
+      "name": "Stucco/Siding",
+      "parentId": "22PifjsFh7tR",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUp6",
+      "name": "Drywall",
+      "parentId": "22PifjsFh7tR",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUp8",
+      "name": "Flooring",
+      "parentId": "22PifjsFh7tR",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUpA",
+      "name": "Painting",
+      "parentId": "22PifjsFh7tR",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUpD",
+      "name": "Plumbing",
+      "parentId": "22PifjsFh7tR",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUpZ",
+      "name": "Appliances",
+      "parentId": "22PifjsFh7tR",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUpj",
+      "name": "Washer and Dryer",
+      "parentId": "22PifjsFh7tR",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUpq",
+      "name": "HVAC",
+      "parentId": "22PifjsFh7tR",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUps",
+      "name": "Electrical",
+      "parentId": "22PifjsFh7tR",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUpz",
+      "name": "Build Ready - Permit Coordination",
+      "parentId": "22PifjsFh7tR",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUq8",
+      "name": "Exterior Package Options",
+      "parentId": null,
+      "isSelected": false,
+      "minSelectionsRequired": 1,
+      "maxSelectionsAllowed": 1
+    },
+    {
+      "id": "22PifjsFhUq9",
+      "name": "Half Moon Bay Coastal",
+      "parentId": "22PifjsFhUq8",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUqB",
+      "name": "Hayward Modern",
+      "parentId": "22PifjsFhUq8",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUqE",
+      "name": "American Canyon Country Side",
+      "parentId": "22PifjsFhUq8",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUqH",
+      "name": "Saratoga Country Side",
+      "parentId": "22PifjsFhUq8",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUqM",
+      "name": "Cupertino Contemporary",
+      "parentId": "22PifjsFhUq8",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUqS",
+      "name": "Shelter Cove Coastal",
+      "parentId": "22PifjsFhUq8",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUqY",
+      "name": "Campbell Contemporary",
+      "parentId": "22PifjsFhUq8",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUqf",
+      "name": "Mendocino Coastal",
+      "parentId": "22PifjsFhUq8",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUqn",
+      "name": "Berkeley Modern",
+      "parentId": "22PifjsFhUq8",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUqw",
+      "name": "Spanish Style",
+      "parentId": "22PifjsFhUq8",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUr6",
+      "name": "Required Surveys, Tests & Fees",
+      "parentId": null,
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUrJ",
+      "name": "Site Work",
+      "parentId": null,
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUrK",
+      "name": "Demolition",
+      "parentId": "22PifjsFhUrJ",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUrN",
+      "name": "Electric",
+      "parentId": "22PifjsFhUrJ",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUrP",
+      "name": "Water",
+      "parentId": "22PifjsFhUrJ",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhUrR",
+      "name": "Sewer",
+      "parentId": "22PifjsFhUrJ",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhrjk",
+      "name": "Trenching",
+      "parentId": "22PifjsFhUrJ",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhrjq",
+      "name": "Fire Sprinklers",
+      "parentId": "22PifjsFhUrJ",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhrju",
+      "name": "Permit Allowance",
+      "parentId": null,
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhrjz",
+      "name": "Build Ready - Permit Coordination",
+      "parentId": null,
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhrk8",
+      "name": "Design & Construction Drawings: Custom Interiors Allowance",
+      "parentId": null,
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhrkF",
+      "name": "Geotechnical / Soils Report Allowance",
+      "parentId": null,
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhrkG",
+      "name": "PG&E Allowance",
+      "parentId": null,
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhrkM",
+      "name": "Upgrade Options",
+      "parentId": null,
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhrkN",
+      "name": "Excluded Contigency",
+      "parentId": null,
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhrkQ",
+      "name": "Landscaping",
+      "parentId": null,
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22PifjsFhrkR",
+      "name": "Solar Coordination",
+      "parentId": null,
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22Pj6YT6Tg2v",
+      "name": "Interior Package Options",
+      "parentId": null,
+      "isSelected": false,
+      "minSelectionsRequired": 1,
+      "maxSelectionsAllowed": 1
+    },
+    {
+      "id": "22Pj6YT6Tg2w",
+      "name": "California Coastal",
+      "parentId": "22Pj6YT6Tg2v",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22Pj6YT6Tg2x",
+      "name": "Classic Elegance",
+      "parentId": "22Pj6YT6Tg2v",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22Pj6YT6Tg2y",
+      "name": "Hacienda Retreat",
+      "parentId": "22Pj6YT6Tg2v",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22Pj6YT6Tg2z",
+      "name": "Maison Blanc",
+      "parentId": "22Pj6YT6Tg2v",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22Pj6YT6Tg32",
+      "name": "Palm & Line",
+      "parentId": "22Pj6YT6Tg2v",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22Pj6YT6Tg33",
+      "name": "Refined Simplicity",
+      "parentId": "22Pj6YT6Tg2v",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22Pj6YT6Tg34",
+      "name": "Urban Minimalism",
+      "parentId": "22Pj6YT6Tg2v",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22Pj6YT6Tg35",
+      "name": "Villa Noir",
+      "parentId": "22Pj6YT6Tg2v",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    },
+    {
+      "id": "22Pj6YkD3DFn",
+      "name": "TBD",
+      "parentId": "22Pj6YT6Tg2v",
+      "isSelected": false,
+      "minSelectionsRequired": null,
+      "maxSelectionsAllowed": null
+    }
+  ],
+  "items": [
+    {
+      "id": "22PifjsFh7tT",
+      "name": "Project Management - Estimating",
+      "groupId": "22PifjsFh7tS",
+      "cost": 0,
+      "price": 0,
+      "isSelected": false,
+      "costCode": "Project Management - Estimating - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFh7tU",
+      "name": "Project Management - Design",
+      "groupId": "22PifjsFh7tS",
+      "cost": 900,
+      "price": 1260,
+      "isSelected": false,
+      "costCode": "Project Management - Design - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFh7tV",
+      "name": "Project Supervision",
+      "groupId": "22PifjsFh7tS",
+      "cost": 12800,
+      "price": 17920,
+      "isSelected": false,
+      "costCode": "Project Supervision - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFh7tW",
+      "name": "PG&E Management",
+      "groupId": "22PifjsFh7tS",
+      "cost": 900,
+      "price": 1260,
+      "isSelected": false,
+      "costCode": "Utilities - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFh7tX",
+      "name": "Project Management - Production",
+      "groupId": "22PifjsFh7tS",
+      "cost": 8640,
+      "price": 12096,
+      "isSelected": true,
+      "costCode": "Project Management - Production - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFh7tZ",
+      "name": "School Fee SF",
+      "groupId": "22PifjsFh7tY",
+      "cost": 4039.2,
+      "price": 5654.88,
+      "isSelected": false,
+      "costCode": "Permits",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFh7ta",
+      "name": "Materials (e.g. Printing)",
+      "groupId": "22PifjsFh7tY",
+      "cost": 200,
+      "price": 280,
+      "isSelected": false,
+      "costCode": "Materials (e.g. Printing)",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFh7tb",
+      "name": "ADU Site Inspection",
+      "groupId": "22PifjsFh7tY",
+      "cost": 360,
+      "price": 504,
+      "isSelected": false,
+      "costCode": "Site Inspection - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUmv",
+      "name": "Porta Potty",
+      "groupId": "22PifjsFhUmu",
+      "cost": 1500,
+      "price": 2100,
+      "isSelected": false,
+      "costCode": "Temporary Facilities and Controls - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUmw",
+      "name": "Temp Fencing",
+      "groupId": "22PifjsFhUmu",
+      "cost": 750,
+      "price": 1050,
+      "isSelected": false,
+      "costCode": "Temporary Facilities and Controls - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUmx",
+      "name": "Final clean up, mid-project major clean up, debris hauling",
+      "groupId": "22PifjsFhUmu",
+      "cost": 1000,
+      "price": 1400,
+      "isSelected": false,
+      "costCode": "Cleaning and Waste Management - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUmy",
+      "name": "Floor Protection - Labor",
+      "groupId": "22PifjsFhUmu",
+      "cost": 1294.04,
+      "price": 1811.66,
+      "isSelected": false,
+      "costCode": "Cleaning and Waste Management - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUmz",
+      "name": "Floor Protection",
+      "groupId": "22PifjsFhUmu",
+      "cost": 388.96,
+      "price": 544.54,
+      "isSelected": false,
+      "costCode": "Cleaning and Waste Management - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUn3",
+      "name": "Foundation - Slab",
+      "groupId": "22PifjsFhUn2",
+      "cost": 32912,
+      "price": 46076.8,
+      "isSelected": false,
+      "costCode": "Concrete - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUn4",
+      "name": "Enlarge Concrete Stoop to Predetermined Size",
+      "groupId": "22PifjsFhUn2",
+      "cost": 840,
+      "price": 1176,
+      "isSelected": false,
+      "costCode": "Concrete - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUn6",
+      "name": "Wood Framing",
+      "groupId": "22PifjsFhUn5",
+      "cost": 17204,
+      "price": 24085.6,
+      "isSelected": false,
+      "costCode": "Wood Framing - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUn7",
+      "name": "Wood Framing Labor",
+      "groupId": "22PifjsFhUn5",
+      "cost": 20944,
+      "price": 29321.6,
+      "isSelected": false,
+      "costCode": "Wood Framing - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUn9",
+      "name": "ADU Insulation - 500 - 750sqft",
+      "groupId": "22PifjsFhUn8",
+      "cost": 3000,
+      "price": 4200,
+      "isSelected": false,
+      "costCode": "Thermal Insulation - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUnB",
+      "name": "Roofing",
+      "groupId": "22PifjsFhUnA",
+      "cost": 9724,
+      "price": 13613.6,
+      "isSelected": false,
+      "costCode": "Roofing - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUnC",
+      "name": "Roofing - Downspout & Install - 2 each",
+      "groupId": "22PifjsFhUnA",
+      "cost": 1411.92,
+      "price": 1976.69,
+      "isSelected": false,
+      "costCode": "Roofing - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUnE",
+      "name": "Window Labor",
+      "groupId": "22PifjsFhUnD",
+      "cost": 603.75,
+      "price": 845.25,
+      "isSelected": false,
+      "costCode": "Openings - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUnF",
+      "name": "Delivery - Window",
+      "groupId": "22PifjsFhUnD",
+      "cost": 150,
+      "price": 210,
+      "isSelected": false,
+      "costCode": "Openings - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUnG",
+      "name": "Window - Milgard",
+      "groupId": "22PifjsFhUnD",
+      "cost": 125,
+      "price": 175,
+      "isSelected": false,
+      "costCode": "Openings - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUnH",
+      "name": "Window - Milgard",
+      "groupId": "22PifjsFhUnD",
+      "cost": 500,
+      "price": 700,
+      "isSelected": false,
+      "costCode": "Openings - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUnJ",
+      "name": "Window - Milgard",
+      "groupId": "22PifjsFhUnD",
+      "cost": 250,
+      "price": 350,
+      "isSelected": false,
+      "costCode": "Openings - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUnL",
+      "name": "Exterior Door - Labor",
+      "groupId": "22PifjsFhUnK",
+      "cost": 125,
+      "price": 175,
+      "isSelected": false,
+      "costCode": "Openings - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUnM",
+      "name": "Exterior Door - Labor",
+      "groupId": "22PifjsFhUnK",
+      "cost": 125,
+      "price": 175,
+      "isSelected": false,
+      "costCode": "Openings - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUnN",
+      "name": "Interior Door - Labor",
+      "groupId": "22PifjsFhUnK",
+      "cost": 180,
+      "price": 252,
+      "isSelected": false,
+      "costCode": "Openings - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUnP",
+      "name": "Exterior Door Hardware - Labor",
+      "groupId": "22PifjsFhUnK",
+      "cost": 138,
+      "price": 193.2,
+      "isSelected": false,
+      "costCode": "Openings - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUnQ",
+      "name": "Utility Door Hardware - Labor",
+      "groupId": "22PifjsFhUnK",
+      "cost": 69,
+      "price": 96.6,
+      "isSelected": false,
+      "costCode": "Openings - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUnR",
+      "name": "Utility Door Hardware - Labor",
+      "groupId": "22PifjsFhUnK",
+      "cost": 69,
+      "price": 96.6,
+      "isSelected": false,
+      "costCode": "Openings - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUnS",
+      "name": "Interior Door Hardware  - Labor",
+      "groupId": "22PifjsFhUnK",
+      "cost": 138,
+      "price": 193.2,
+      "isSelected": false,
+      "costCode": "Openings - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUnT",
+      "name": "Delivery - Exterior Door",
+      "groupId": "22PifjsFhUnK",
+      "cost": 120,
+      "price": 168,
+      "isSelected": false,
+      "costCode": "Openings - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUnU",
+      "name": "Utility Door - Standard",
+      "groupId": "22PifjsFhUnK",
+      "cost": 1200,
+      "price": 1680,
+      "isSelected": false,
+      "costCode": "Openings - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUnV",
+      "name": "Exterior Door Hardware",
+      "groupId": "22PifjsFhUnK",
+      "cost": 280,
+      "price": 392,
+      "isSelected": false,
+      "costCode": "Openings - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUnW",
+      "name": "Interior Door",
+      "groupId": "22PifjsFhUnK",
+      "cost": 730,
+      "price": 1022,
+      "isSelected": false,
+      "costCode": "Openings - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUnX",
+      "name": "Delivery - Interior Door",
+      "groupId": "22PifjsFhUnK",
+      "cost": 120,
+      "price": 168,
+      "isSelected": false,
+      "costCode": "Openings - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUnY",
+      "name": "Interior Door Hardware",
+      "groupId": "22PifjsFhUnK",
+      "cost": 200,
+      "price": 280,
+      "isSelected": false,
+      "costCode": "Openings - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUnZ",
+      "name": "Utility Door Hardware",
+      "groupId": "22PifjsFhUnK",
+      "cost": 36,
+      "price": 50.4,
+      "isSelected": false,
+      "costCode": "Openings - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUna",
+      "name": "Exterior Door",
+      "groupId": "22PifjsFhUnK",
+      "cost": 2005.1,
+      "price": 2807.14,
+      "isSelected": false,
+      "costCode": "Openings - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUnc",
+      "name": "Attic Access - Labor",
+      "groupId": "22PifjsFhUnb",
+      "cost": 138,
+      "price": 193.2,
+      "isSelected": false,
+      "costCode": "Interior Finishes - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUnd",
+      "name": "Baseboard - Labor",
+      "groupId": "22PifjsFhUnb",
+      "cost": 766,
+      "price": 1072.4,
+      "isSelected": false,
+      "costCode": "Interior Finishes - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUne",
+      "name": "Closet Pole - Labor",
+      "groupId": "22PifjsFhUnb",
+      "cost": 69,
+      "price": 96.6,
+      "isSelected": false,
+      "costCode": "Interior Finishes - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUnf",
+      "name": "Closet - Shelving - Labor",
+      "groupId": "22PifjsFhUnb",
+      "cost": 276,
+      "price": 386.4,
+      "isSelected": false,
+      "costCode": "Interior Finishes - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUng",
+      "name": "Door Casing -  Labor",
+      "groupId": "22PifjsFhUnb",
+      "cost": 324.8,
+      "price": 454.72,
+      "isSelected": false,
+      "costCode": "Interior Finishes - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUnh",
+      "name": "Window Stool -  Labor",
+      "groupId": "22PifjsFhUnb",
+      "cost": 153.2,
+      "price": 214.48,
+      "isSelected": false,
+      "costCode": "Interior Finishes - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUni",
+      "name": "Storage Shelves - Labor",
+      "groupId": "22PifjsFhUnb",
+      "cost": 1500,
+      "price": 2100,
+      "isSelected": false,
+      "costCode": "Interior Finishes - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUnj",
+      "name": "Closet Pole",
+      "groupId": "22PifjsFhUnb",
+      "cost": 2.5,
+      "price": 3.5,
+      "isSelected": false,
+      "costCode": "Interior Finishes - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUnk",
+      "name": "Closet - Pole Socket",
+      "groupId": "22PifjsFhUnb",
+      "cost": 6,
+      "price": 8.4,
+      "isSelected": false,
+      "costCode": "Interior Finishes - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUnm",
+      "name": "Closet - Shelving",
+      "groupId": "22PifjsFhUnb",
+      "cost": 55,
+      "price": 77,
+      "isSelected": false,
+      "costCode": "Interior Finishes - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUnn",
+      "name": "Closet - Shelf Support",
+      "groupId": "22PifjsFhUnb",
+      "cost": 15,
+      "price": 21,
+      "isSelected": false,
+      "costCode": "Interior Finishes - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUnp",
+      "name": "Baseboard",
+      "groupId": "22PifjsFhUnb",
+      "cost": 550,
+      "price": 770,
+      "isSelected": false,
+      "costCode": "Interior Finishes - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUnq",
+      "name": "Door Casing",
+      "groupId": "22PifjsFhUnb",
+      "cost": 120,
+      "price": 168,
+      "isSelected": false,
+      "costCode": "Interior Finishes - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUnr",
+      "name": "Window Stool",
+      "groupId": "22PifjsFhUnb",
+      "cost": 164.8,
+      "price": 230.72,
+      "isSelected": false,
+      "costCode": "Interior Finishes - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUns",
+      "name": "Attic Access",
+      "groupId": "22PifjsFhUnb",
+      "cost": 350,
+      "price": 490,
+      "isSelected": false,
+      "costCode": "Interior Finishes - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUnt",
+      "name": "Storage Shelves",
+      "groupId": "22PifjsFhUnb",
+      "cost": 675,
+      "price": 945,
+      "isSelected": false,
+      "costCode": "Interior Finishes - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUnv",
+      "name": "Cabinet Pull - Labor",
+      "groupId": "22PifjsFhUnu",
+      "cost": 414,
+      "price": 579.6,
+      "isSelected": false,
+      "costCode": "Interior Finishes - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUnw",
+      "name": "Cabinet Pull",
+      "groupId": "22PifjsFhUnu",
+      "cost": 144,
+      "price": 201.6,
+      "isSelected": false,
+      "costCode": "Interior Finishes - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUnx",
+      "name": "Cabinet Installation",
+      "groupId": "22PifjsFhUnu",
+      "cost": 1794,
+      "price": 2511.6,
+      "isSelected": false,
+      "costCode": "Casework (Cabinetry) - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUny",
+      "name": "Kitchen Cabinet  - Straight",
+      "groupId": "22PifjsFhUnu",
+      "cost": 4588.65,
+      "price": 6424.11,
+      "isSelected": false,
+      "costCode": "Casework (Cabinetry) - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUnz",
+      "name": "Bathroom Vanity w Mirror - 48\"",
+      "groupId": "22PifjsFhUnu",
+      "cost": 1794.45,
+      "price": 2512.23,
+      "isSelected": false,
+      "costCode": "Casework (Cabinetry) - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUp2",
+      "name": "Countertops - Materials & Install",
+      "groupId": "22PifjsFhUnu",
+      "cost": 2400,
+      "price": 3360,
+      "isSelected": false,
+      "costCode": "Countertops - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUp4",
+      "name": "Stucco",
+      "groupId": "22PifjsFhUp3",
+      "cost": 22597.08,
+      "price": 31635.91,
+      "isSelected": false,
+      "costCode": "Plaster - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUp5",
+      "name": "Rain Screen",
+      "groupId": "22PifjsFhUp3",
+      "cost": 3740,
+      "price": 5236,
+      "isSelected": false,
+      "costCode": "Plaster - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUp7",
+      "name": "Gypsum Board",
+      "groupId": "22PifjsFhUp6",
+      "cost": 14773,
+      "price": 20682.2,
+      "isSelected": false,
+      "costCode": "Gypsum Board - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUp9",
+      "name": "Vinyl Flooring",
+      "groupId": "22PifjsFhUp8",
+      "cost": 7966.2,
+      "price": 11152.68,
+      "isSelected": false,
+      "costCode": "Flooring - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUpB",
+      "name": "Interior Paint",
+      "groupId": "22PifjsFhUpA",
+      "cost": 12903,
+      "price": 18064.2,
+      "isSelected": false,
+      "costCode": "Painting - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUpC",
+      "name": "Exterior Paint",
+      "groupId": "22PifjsFhUpA",
+      "cost": 7293,
+      "price": 10210.2,
+      "isSelected": false,
+      "costCode": "Painting - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUpE",
+      "name": "Bathroom Accessories",
+      "groupId": "22PifjsFhUpD",
+      "cost": 414,
+      "price": 579.6,
+      "isSelected": false,
+      "costCode": "Toilet, Bath, and Laundry Accessories - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUpF",
+      "name": "Toilet Paper Holder",
+      "groupId": "22PifjsFhUpD",
+      "cost": 55,
+      "price": 77,
+      "isSelected": false,
+      "costCode": "Toilet, Bath, and Laundry Accessories - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpG",
+      "name": "Robe Hook",
+      "groupId": "22PifjsFhUpD",
+      "cost": 38,
+      "price": 53.2,
+      "isSelected": false,
+      "costCode": "Toilet, Bath, and Laundry Accessories - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpH",
+      "name": "Towel Bar - 8\"",
+      "groupId": "22PifjsFhUpD",
+      "cost": 49.83,
+      "price": 69.76,
+      "isSelected": false,
+      "costCode": "Toilet, Bath, and Laundry Accessories - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpJ",
+      "name": "Towel Bar - 24\"",
+      "groupId": "22PifjsFhUpD",
+      "cost": 59.25,
+      "price": 82.95,
+      "isSelected": false,
+      "costCode": "Toilet, Bath, and Laundry Accessories - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpK",
+      "name": "Shower Grab Bar - 24\"",
+      "groupId": "22PifjsFhUpD",
+      "cost": 40,
+      "price": 56,
+      "isSelected": false,
+      "costCode": "Toilet, Bath, and Laundry Accessories - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpL",
+      "name": "Shower Curtain and Rod",
+      "groupId": "22PifjsFhUpD",
+      "cost": 75,
+      "price": 105,
+      "isSelected": false,
+      "costCode": "Toilet, Bath, and Laundry Accessories - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpM",
+      "name": "Plumbing Labor",
+      "groupId": "22PifjsFhUpD",
+      "cost": 828,
+      "price": 1159.2,
+      "isSelected": false,
+      "costCode": "Plumbing - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUpN",
+      "name": "Basket Strainers",
+      "groupId": "22PifjsFhUpD",
+      "cost": 92.06,
+      "price": 128.88,
+      "isSelected": false,
+      "costCode": "Plumbing - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpP",
+      "name": "Air Gap",
+      "groupId": "22PifjsFhUpD",
+      "cost": 21.16,
+      "price": 29.62,
+      "isSelected": false,
+      "costCode": "Plumbing - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpQ",
+      "name": "Bathtub - 60\" Enclosure",
+      "groupId": "22PifjsFhUpD",
+      "cost": 1900,
+      "price": 2660,
+      "isSelected": false,
+      "costCode": "Plumbing - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpR",
+      "name": "Kitchen Sink - Single",
+      "groupId": "22PifjsFhUpD",
+      "cost": 250,
+      "price": 350,
+      "isSelected": false,
+      "costCode": "Plumbing - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpS",
+      "name": "Kitchen Faucet",
+      "groupId": "22PifjsFhUpD",
+      "cost": 225,
+      "price": 315,
+      "isSelected": false,
+      "costCode": "Plumbing - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpT",
+      "name": "Toilet",
+      "groupId": "22PifjsFhUpD",
+      "cost": 400,
+      "price": 560,
+      "isSelected": false,
+      "costCode": "Plumbing - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpU",
+      "name": "Bathroom Faucet",
+      "groupId": "22PifjsFhUpD",
+      "cost": 275,
+      "price": 385,
+      "isSelected": false,
+      "costCode": "Plumbing - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpV",
+      "name": "Shower System",
+      "groupId": "22PifjsFhUpD",
+      "cost": 200,
+      "price": 280,
+      "isSelected": false,
+      "costCode": "Plumbing - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpW",
+      "name": "Garbage Disposal",
+      "groupId": "22PifjsFhUpD",
+      "cost": 206.52,
+      "price": 289.13,
+      "isSelected": false,
+      "costCode": "Plumbing - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpX",
+      "name": "Shower Rough In",
+      "groupId": "22PifjsFhUpD",
+      "cost": 50,
+      "price": 70,
+      "isSelected": false,
+      "costCode": "Plumbing - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpY",
+      "name": "Standard ADU Package - CMS",
+      "groupId": "22PifjsFhUpD",
+      "cost": 32500,
+      "price": 45500,
+      "isSelected": false,
+      "costCode": "Plumbing - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUpa",
+      "name": "Appliance Delivery Fee",
+      "groupId": "22PifjsFhUpZ",
+      "cost": 150,
+      "price": 210,
+      "isSelected": false,
+      "costCode": "Residential Equipment (Appliances) - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpb",
+      "name": "FRIGIDAIRE ELECTRIC RANGE - 24\"",
+      "groupId": "22PifjsFhUpZ",
+      "cost": 1010,
+      "price": 1414,
+      "isSelected": false,
+      "costCode": "Residential Equipment (Appliances) - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpc",
+      "name": "FRIGIDAIRE O-T-R MICROWAVE - 24\"",
+      "groupId": "22PifjsFhUpZ",
+      "cost": 565,
+      "price": 791,
+      "isSelected": false,
+      "costCode": "Residential Equipment (Appliances) - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpd",
+      "name": "FRIGIDAIRE DISHWASHER - 18\"",
+      "groupId": "22PifjsFhUpZ",
+      "cost": 840,
+      "price": 1176,
+      "isSelected": false,
+      "costCode": "Residential Equipment (Appliances) - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpe",
+      "name": "FRIGIDAIRE REFRIGERATOR - 24\"",
+      "groupId": "22PifjsFhUpZ",
+      "cost": 1175,
+      "price": 1645,
+      "isSelected": false,
+      "costCode": "Residential Equipment (Appliances) - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpf",
+      "name": "Install Refrigerator",
+      "groupId": "22PifjsFhUpZ",
+      "cost": 300,
+      "price": 420,
+      "isSelected": false,
+      "costCode": "Residential Equipment (Appliances) - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUpg",
+      "name": "Install Dishwasher",
+      "groupId": "22PifjsFhUpZ",
+      "cost": 275,
+      "price": 385,
+      "isSelected": false,
+      "costCode": "Residential Equipment (Appliances) - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUph",
+      "name": "Install Range",
+      "groupId": "22PifjsFhUpZ",
+      "cost": 200,
+      "price": 280,
+      "isSelected": false,
+      "costCode": "Residential Equipment (Appliances) - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUpi",
+      "name": "Install Microwave",
+      "groupId": "22PifjsFhUpZ",
+      "cost": 175,
+      "price": 245,
+      "isSelected": false,
+      "costCode": "Residential Equipment (Appliances) - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUpk",
+      "name": "ELECTROLUX ELECTRIC DRYER - 24\"",
+      "groupId": "22PifjsFhUpj",
+      "cost": 1100,
+      "price": 1540,
+      "isSelected": false,
+      "costCode": "Residential Equipment (Appliances) - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpm",
+      "name": "ELECTROLUX FRONT LOAD WASHER - 24\"",
+      "groupId": "22PifjsFhUpj",
+      "cost": 1100,
+      "price": 1540,
+      "isSelected": false,
+      "costCode": "Residential Equipment (Appliances) - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpn",
+      "name": "ELECTROLUX STACK KIT",
+      "groupId": "22PifjsFhUpj",
+      "cost": 55,
+      "price": 77,
+      "isSelected": false,
+      "costCode": "Residential Equipment (Appliances) - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpp",
+      "name": "Install - Washer & Dryer",
+      "groupId": "22PifjsFhUpj",
+      "cost": 350,
+      "price": 490,
+      "isSelected": false,
+      "costCode": "Residential Equipment (Appliances) - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUpr",
+      "name": "ADU HVAC - 1 Minisplit Header",
+      "groupId": "22PifjsFhUpq",
+      "cost": 9000,
+      "price": 12600,
+      "isSelected": false,
+      "costCode": "Mechanical - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUpt",
+      "name": "Exterior Wall Sconce",
+      "groupId": "22PifjsFhUps",
+      "cost": 147,
+      "price": 205.8,
+      "isSelected": false,
+      "costCode": "Electrical - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpu",
+      "name": "Bathroom Lighting",
+      "groupId": "22PifjsFhUps",
+      "cost": 106.4,
+      "price": 148.96,
+      "isSelected": false,
+      "costCode": "Electrical - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUpv",
+      "name": "ADU - Electrical",
+      "groupId": "22PifjsFhUps",
+      "cost": 14000,
+      "price": 19600,
+      "isSelected": false,
+      "costCode": "Electrical - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUpw",
+      "name": "MISCELLANIES",
+      "groupId": "22PifjsFhUps",
+      "cost": 3500,
+      "price": 4900,
+      "isSelected": false,
+      "costCode": "Electrical - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUpx",
+      "name": "Panel - 200A Panel w/ Meter",
+      "groupId": "22PifjsFhUps",
+      "cost": 6000,
+      "price": 8400,
+      "isSelected": false,
+      "costCode": "Electrical - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUpy",
+      "name": "Meter Cost",
+      "groupId": "22PifjsFhUps",
+      "cost": 125,
+      "price": 175,
+      "isSelected": false,
+      "costCode": "Utilities - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUq2",
+      "name": "Design Research",
+      "groupId": "22PifjsFhUpz",
+      "cost": 360,
+      "price": 504,
+      "isSelected": false,
+      "costCode": "Design Research - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUq3",
+      "name": "Construction Drawings",
+      "groupId": "22PifjsFhUpz",
+      "cost": 4500,
+      "price": 6300,
+      "isSelected": false,
+      "costCode": "Construction Drawings - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUq4",
+      "name": "Design QC Redline Creation",
+      "groupId": "22PifjsFhUpz",
+      "cost": 1000,
+      "price": 1400,
+      "isSelected": false,
+      "costCode": "Design QC Redline Creation - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUq5",
+      "name": "Design QC Redline Pick Up",
+      "groupId": "22PifjsFhUpz",
+      "cost": 1440,
+      "price": 2016,
+      "isSelected": false,
+      "costCode": "Design QC Redline Pick Up - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUq6",
+      "name": "Design Consultant Coordination",
+      "groupId": "22PifjsFhUpz",
+      "cost": 720,
+      "price": 1008,
+      "isSelected": false,
+      "costCode": "Design Consultant Coordination - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUq7",
+      "name": "Design Coordination",
+      "groupId": "22PifjsFhUpz",
+      "cost": 4500,
+      "price": 6300,
+      "isSelected": false,
+      "costCode": "Design Coordination - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUqA",
+      "name": "Upgrade - Window Grids",
+      "groupId": "22PifjsFhUq9",
+      "cost": 175,
+      "price": 245,
+      "isSelected": false,
+      "costCode": "Openings - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUqC",
+      "name": "Upgrade - Windows - Milgard",
+      "groupId": "22PifjsFhUqB",
+      "cost": 455,
+      "price": 637,
+      "isSelected": false,
+      "costCode": "Openings - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUqD",
+      "name": "Upgrade - Exterior Wall Sconce",
+      "groupId": "22PifjsFhUqB",
+      "cost": 100,
+      "price": 140,
+      "isSelected": false,
+      "costCode": "Electrical - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUqF",
+      "name": "Upgrade - Window and Door Trim",
+      "groupId": "22PifjsFhUqE",
+      "cost": 552,
+      "price": 772.8,
+      "isSelected": false,
+      "costCode": "Exterior Finishes - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUqG",
+      "name": "Upgrade - Window and Door Trim",
+      "groupId": "22PifjsFhUqE",
+      "cost": 800,
+      "price": 1120,
+      "isSelected": false,
+      "costCode": "Exterior Finishes - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUqJ",
+      "name": "Upgrade - Window Grids",
+      "groupId": "22PifjsFhUqH",
+      "cost": 175,
+      "price": 245,
+      "isSelected": false,
+      "costCode": "Openings - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUqK",
+      "name": "Upgrade - Window and Door Trim",
+      "groupId": "22PifjsFhUqH",
+      "cost": 552,
+      "price": 772.8,
+      "isSelected": false,
+      "costCode": "Exterior Finishes - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUqL",
+      "name": "Upgrade - Window and Door Trim",
+      "groupId": "22PifjsFhUqH",
+      "cost": 800,
+      "price": 1120,
+      "isSelected": false,
+      "costCode": "Exterior Finishes - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUqN",
+      "name": "Upgrade - Windows - Milgard",
+      "groupId": "22PifjsFhUqM",
+      "cost": 455,
+      "price": 637,
+      "isSelected": false,
+      "costCode": "Openings - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUqP",
+      "name": "Upgrade - Window and Door Trim",
+      "groupId": "22PifjsFhUqM",
+      "cost": 552,
+      "price": 772.8,
+      "isSelected": false,
+      "costCode": "Exterior Finishes - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUqQ",
+      "name": "Upgrade - Window and Door Trim",
+      "groupId": "22PifjsFhUqM",
+      "cost": 800,
+      "price": 1120,
+      "isSelected": false,
+      "costCode": "Exterior Finishes - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUqR",
+      "name": "Upgrade - Exterior Wall Sconce",
+      "groupId": "22PifjsFhUqM",
+      "cost": 100,
+      "price": 140,
+      "isSelected": false,
+      "costCode": "Electrical - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUqT",
+      "name": "Upgrade - Painted Fiber Cement Shingle",
+      "groupId": "22PifjsFhUqS",
+      "cost": 3740,
+      "price": 5236,
+      "isSelected": false,
+      "costCode": "Siding - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUqU",
+      "name": "Upgrade - Siding Labor",
+      "groupId": "22PifjsFhUqS",
+      "cost": 3740,
+      "price": 5236,
+      "isSelected": false,
+      "costCode": "Siding - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUqV",
+      "name": "Upgrade - Window Grids",
+      "groupId": "22PifjsFhUqS",
+      "cost": 175,
+      "price": 245,
+      "isSelected": false,
+      "costCode": "Openings - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUqW",
+      "name": "Upgrade - Window and Door Trim",
+      "groupId": "22PifjsFhUqS",
+      "cost": 552,
+      "price": 772.8,
+      "isSelected": false,
+      "costCode": "Exterior Finishes - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUqX",
+      "name": "Upgrade - Window and Door Trim",
+      "groupId": "22PifjsFhUqS",
+      "cost": 800,
+      "price": 1120,
+      "isSelected": false,
+      "costCode": "Exterior Finishes - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUqZ",
+      "name": "Upgrade - Siding Labor",
+      "groupId": "22PifjsFhUqY",
+      "cost": 3740,
+      "price": 5236,
+      "isSelected": false,
+      "costCode": "Siding - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUqa",
+      "name": "Upgrade - Painted Fiber Cement Shingle",
+      "groupId": "22PifjsFhUqY",
+      "cost": 3740,
+      "price": 5236,
+      "isSelected": false,
+      "costCode": "Siding - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUqb",
+      "name": "Upgrade - Windows - Milgard",
+      "groupId": "22PifjsFhUqY",
+      "cost": 455,
+      "price": 637,
+      "isSelected": false,
+      "costCode": "Openings - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUqc",
+      "name": "Upgrade - Window and Door Trim",
+      "groupId": "22PifjsFhUqY",
+      "cost": 552,
+      "price": 772.8,
+      "isSelected": false,
+      "costCode": "Exterior Finishes - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUqd",
+      "name": "Upgrade - Window and Door Trim",
+      "groupId": "22PifjsFhUqY",
+      "cost": 800,
+      "price": 1120,
+      "isSelected": false,
+      "costCode": "Exterior Finishes - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUqe",
+      "name": "Upgrade - Exterior Wall Sconce",
+      "groupId": "22PifjsFhUqY",
+      "cost": 100,
+      "price": 140,
+      "isSelected": false,
+      "costCode": "Electrical - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUqg",
+      "name": "Upgrade - Standing Seam",
+      "groupId": "22PifjsFhUqf",
+      "cost": 7854,
+      "price": 10995.6,
+      "isSelected": false,
+      "costCode": "Roofing - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUqh",
+      "name": "Upgrade - Siding Labor",
+      "groupId": "22PifjsFhUqf",
+      "cost": 3740,
+      "price": 5236,
+      "isSelected": false,
+      "costCode": "Siding - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUqi",
+      "name": "Upgrade - Painted Fiber Cement Shingle",
+      "groupId": "22PifjsFhUqf",
+      "cost": 3740,
+      "price": 5236,
+      "isSelected": false,
+      "costCode": "Siding - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUqj",
+      "name": "Upgrade - Window Grids",
+      "groupId": "22PifjsFhUqf",
+      "cost": 175,
+      "price": 245,
+      "isSelected": false,
+      "costCode": "Openings - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUqk",
+      "name": "Upgrade - Window and Door Trim",
+      "groupId": "22PifjsFhUqf",
+      "cost": 552,
+      "price": 772.8,
+      "isSelected": false,
+      "costCode": "Exterior Finishes - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUqm",
+      "name": "Upgrade - Window and Door Trim",
+      "groupId": "22PifjsFhUqf",
+      "cost": 800,
+      "price": 1120,
+      "isSelected": false,
+      "costCode": "Exterior Finishes - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUqp",
+      "name": "Upgrade - Standing Seam",
+      "groupId": "22PifjsFhUqn",
+      "cost": 7854,
+      "price": 10995.6,
+      "isSelected": false,
+      "costCode": "Roofing - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUqq",
+      "name": "Upgrade - Siding Labor",
+      "groupId": "22PifjsFhUqn",
+      "cost": 3740,
+      "price": 5236,
+      "isSelected": false,
+      "costCode": "Siding - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUqr",
+      "name": "Upgrade - Painted Fiber Cement Shingle",
+      "groupId": "22PifjsFhUqn",
+      "cost": 3740,
+      "price": 5236,
+      "isSelected": false,
+      "costCode": "Siding - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUqs",
+      "name": "Upgrade - Windows - Milgard",
+      "groupId": "22PifjsFhUqn",
+      "cost": 455,
+      "price": 637,
+      "isSelected": false,
+      "costCode": "Openings - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUqt",
+      "name": "Upgrade - Window and Door Trim",
+      "groupId": "22PifjsFhUqn",
+      "cost": 552,
+      "price": 772.8,
+      "isSelected": false,
+      "costCode": "Exterior Finishes - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUqu",
+      "name": "Upgrade - Window and Door Trim",
+      "groupId": "22PifjsFhUqn",
+      "cost": 800,
+      "price": 1120,
+      "isSelected": false,
+      "costCode": "Exterior Finishes - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUqv",
+      "name": "Upgrade - Exterior Wall Sconce",
+      "groupId": "22PifjsFhUqn",
+      "cost": 100,
+      "price": 140,
+      "isSelected": false,
+      "costCode": "Electrical - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUqx",
+      "name": "Upgrade - Spanish Tile",
+      "groupId": "22PifjsFhUqw",
+      "cost": 11220,
+      "price": 15708,
+      "isSelected": false,
+      "costCode": "Roofing - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUqy",
+      "name": "Upgrade - Windows - Milgard",
+      "groupId": "22PifjsFhUqw",
+      "cost": 455,
+      "price": 637,
+      "isSelected": false,
+      "costCode": "Openings - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUqz",
+      "name": "Upgrade - Window Grids",
+      "groupId": "22PifjsFhUqw",
+      "cost": 175,
+      "price": 245,
+      "isSelected": false,
+      "costCode": "Openings - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUr2",
+      "name": "Upgrade - Window and Door Trim",
+      "groupId": "22PifjsFhUqw",
+      "cost": 552,
+      "price": 772.8,
+      "isSelected": false,
+      "costCode": "Exterior Finishes - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUr3",
+      "name": "Upgrade - Window and Door Trim",
+      "groupId": "22PifjsFhUqw",
+      "cost": 800,
+      "price": 1120,
+      "isSelected": false,
+      "costCode": "Exterior Finishes - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUr4",
+      "name": "Stucco - Eave Detail",
+      "groupId": "22PifjsFhUqw",
+      "cost": 3990,
+      "price": 5586,
+      "isSelected": false,
+      "costCode": "Plaster - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUr5",
+      "name": "Upgrade - Exterior Wall Sconce",
+      "groupId": "22PifjsFhUqw",
+      "cost": 100,
+      "price": 140,
+      "isSelected": false,
+      "costCode": "Electrical - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUr7",
+      "name": "Structural",
+      "groupId": "22PifjsFhUr6",
+      "cost": 2000,
+      "price": 2800,
+      "isSelected": false,
+      "costCode": "Structural",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUr8",
+      "name": "Truss Engineering",
+      "groupId": "22PifjsFhUr6",
+      "cost": 0,
+      "price": 0,
+      "isSelected": false,
+      "costCode": "Truss Engineering",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUr9",
+      "name": "Title 24",
+      "groupId": "22PifjsFhUr6",
+      "cost": 500,
+      "price": 700,
+      "isSelected": false,
+      "costCode": "Title 24",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUrA",
+      "name": "HERS",
+      "groupId": "22PifjsFhUr6",
+      "cost": 500,
+      "price": 700,
+      "isSelected": false,
+      "costCode": "Other Consultants",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUrB",
+      "name": "Plumbing Calculation",
+      "groupId": "22PifjsFhUr6",
+      "cost": 300,
+      "price": 420,
+      "isSelected": false,
+      "costCode": "Other Consultants",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUrC",
+      "name": "Boundary Survey",
+      "groupId": "22PifjsFhUr6",
+      "cost": 3500,
+      "price": 4900,
+      "isSelected": false,
+      "costCode": "Other Consultants",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUrD",
+      "name": "Topographic Report",
+      "groupId": "22PifjsFhUr6",
+      "cost": 1000,
+      "price": 1400,
+      "isSelected": false,
+      "costCode": "Other Consultants",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUrE",
+      "name": "Stake Boundary Lines",
+      "groupId": "22PifjsFhUr6",
+      "cost": 650,
+      "price": 910,
+      "isSelected": false,
+      "costCode": "Other Consultants",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUrF",
+      "name": "Setback Letter",
+      "groupId": "22PifjsFhUr6",
+      "cost": 750,
+      "price": 1050,
+      "isSelected": false,
+      "costCode": "Other Consultants",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUrG",
+      "name": "Arborist",
+      "groupId": "22PifjsFhUr6",
+      "cost": 0,
+      "price": 0,
+      "isSelected": false,
+      "costCode": "Other Consultants",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUrH",
+      "name": "Geotech & Soils Engineering",
+      "groupId": "22PifjsFhUr6",
+      "cost": 0,
+      "price": 0,
+      "isSelected": false,
+      "costCode": "Other Consultants",
+      "costType": "Other"
+    },
+    {
+      "id": "22PifjsFhUrL",
+      "name": "Demolition Labor",
+      "groupId": "22PifjsFhUrK",
+      "cost": 0,
+      "price": 0,
+      "isSelected": false,
+      "costCode": "Demolition - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhUrM",
+      "name": "Tree Protection",
+      "groupId": "22PifjsFhUrK",
+      "cost": 3000,
+      "price": 4200,
+      "isSelected": false,
+      "costCode": "Temporary Facilities and Controls - M",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhUrQ",
+      "name": "Upgrade Water Line",
+      "groupId": "22PifjsFhUrP",
+      "cost": 0,
+      "price": 0,
+      "isSelected": false,
+      "costCode": "Plumbing - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhUrS",
+      "name": "Add Property Line Cleanout",
+      "groupId": "22PifjsFhUrR",
+      "cost": 2500,
+      "price": 3500,
+      "isSelected": false,
+      "costCode": "Plumbing - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhrjj",
+      "name": "Sewer Lift Pump",
+      "groupId": "22PifjsFhUrR",
+      "cost": 0,
+      "price": 0,
+      "isSelected": false,
+      "costCode": "Plumbing - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhrjm",
+      "name": "Trenching - Concrete/Pavers",
+      "groupId": "22PifjsFhrjk",
+      "cost": 0,
+      "price": 0,
+      "isSelected": false,
+      "costCode": "Excavation - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhrjn",
+      "name": "Trenching - Grass - Additional LF",
+      "groupId": "22PifjsFhrjk",
+      "cost": 0,
+      "price": 0,
+      "isSelected": false,
+      "costCode": "Excavation - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhrjp",
+      "name": "Trenching - Grass - First 50 feet",
+      "groupId": "22PifjsFhrjk",
+      "cost": 0,
+      "price": 0,
+      "isSelected": false,
+      "costCode": "Excavation - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhrjr",
+      "name": "Fire Sprinklers",
+      "groupId": "22PifjsFhrjq",
+      "cost": 0,
+      "price": 0,
+      "isSelected": false,
+      "costCode": "Fire Suppression - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhrjs",
+      "name": "Fire Sprinklers",
+      "groupId": "22PifjsFhrjq",
+      "cost": 0,
+      "price": 0,
+      "isSelected": false,
+      "costCode": "Fire Suppression - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhrjt",
+      "name": "Fire Sprinklers",
+      "groupId": "22PifjsFhrjq",
+      "cost": 0,
+      "price": 0,
+      "isSelected": false,
+      "costCode": "Fire Suppression - S",
+      "costType": "Subcontractor"
+    },
+    {
+      "id": "22PifjsFhrjv",
+      "name": "Sanitation Fee / Sewer Connect Permit",
+      "groupId": "22PifjsFhrju",
+      "cost": 0,
+      "price": 0,
+      "isSelected": false,
+      "costCode": "Permits",
+      "costType": "Other"
+    },
+    {
+      "id": "22PifjsFhrjw",
+      "name": "Sewer Lateral Upgrade / Water Meter Upgrade",
+      "groupId": "22PifjsFhrju",
+      "cost": 0,
+      "price": 0,
+      "isSelected": false,
+      "costCode": "Permits",
+      "costType": "Other"
+    },
+    {
+      "id": "22PifjsFhrjx",
+      "name": "School Fee SF",
+      "groupId": "22PifjsFhrju",
+      "cost": 5.4,
+      "price": 7.56,
+      "isSelected": false,
+      "costCode": "Permits",
+      "costType": "Materials"
+    },
+    {
+      "id": "22PifjsFhrjy",
+      "name": "Design City Comments",
+      "groupId": "22PifjsFhrju",
+      "cost": 2700,
+      "price": 3780,
+      "isSelected": false,
+      "costCode": "Design - City Comments - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhrk2",
+      "name": "Design Research",
+      "groupId": "22PifjsFhrjz",
+      "cost": 360,
+      "price": 504,
+      "isSelected": false,
+      "costCode": "Design Research - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhrk3",
+      "name": "Construction Drawings",
+      "groupId": "22PifjsFhrjz",
+      "cost": 4500,
+      "price": 6300,
+      "isSelected": false,
+      "costCode": "Construction Drawings - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhrk4",
+      "name": "Design QC Redline Creation",
+      "groupId": "22PifjsFhrjz",
+      "cost": 1000,
+      "price": 1400,
+      "isSelected": false,
+      "costCode": "Design QC Redline Creation - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhrk5",
+      "name": "Design QC Redline Pick Up",
+      "groupId": "22PifjsFhrjz",
+      "cost": 1440,
+      "price": 2016,
+      "isSelected": false,
+      "costCode": "Design QC Redline Pick Up - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhrk6",
+      "name": "Design Consultant Coordination",
+      "groupId": "22PifjsFhrjz",
+      "cost": 720,
+      "price": 1008,
+      "isSelected": false,
+      "costCode": "Design Consultant Coordination - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhrk7",
+      "name": "Design Coordination",
+      "groupId": "22PifjsFhrjz",
+      "cost": 4500,
+      "price": 6300,
+      "isSelected": false,
+      "costCode": "Design Coordination - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhrk9",
+      "name": "Design Research",
+      "groupId": "22PifjsFhrk8",
+      "cost": 360,
+      "price": 504,
+      "isSelected": false,
+      "costCode": "Design Research - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhrkA",
+      "name": "Construction Drawings",
+      "groupId": "22PifjsFhrk8",
+      "cost": 13500,
+      "price": 18900,
+      "isSelected": false,
+      "costCode": "Construction Drawings - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhrkB",
+      "name": "Design QC Redline Creation",
+      "groupId": "22PifjsFhrk8",
+      "cost": 2000,
+      "price": 2800,
+      "isSelected": false,
+      "costCode": "Design QC Redline Creation - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhrkC",
+      "name": "Design QC Redline Pick Up",
+      "groupId": "22PifjsFhrk8",
+      "cost": 2160,
+      "price": 3024,
+      "isSelected": false,
+      "costCode": "Design QC Redline Pick Up - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhrkD",
+      "name": "Design Consultant Coordination",
+      "groupId": "22PifjsFhrk8",
+      "cost": 720,
+      "price": 1008,
+      "isSelected": false,
+      "costCode": "Design Consultant Coordination - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhrkE",
+      "name": "Design Coordination",
+      "groupId": "22PifjsFhrk8",
+      "cost": 13500,
+      "price": 18900,
+      "isSelected": false,
+      "costCode": "Design Coordination - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhrkH",
+      "name": "PG&E - Main Panel Upgrade/Swap - Same Location",
+      "groupId": "22PifjsFhrkG",
+      "cost": 0,
+      "price": 0,
+      "isSelected": false,
+      "costCode": "Utilities - S",
+      "costType": "Other"
+    },
+    {
+      "id": "22PifjsFhrkJ",
+      "name": "PG&E - Main Panel Upgrade - Relocating Main Panel",
+      "groupId": "22PifjsFhrkG",
+      "cost": 0,
+      "price": 0,
+      "isSelected": false,
+      "costCode": "Utilities - S",
+      "costType": "Other"
+    },
+    {
+      "id": "22PifjsFhrkK",
+      "name": "PG&E - UG - Electrical Upgrade",
+      "groupId": "22PifjsFhrkG",
+      "cost": 0,
+      "price": 0,
+      "isSelected": false,
+      "costCode": "Utilities - S",
+      "costType": "Other"
+    },
+    {
+      "id": "22PifjsFhrkL",
+      "name": "PG&E - Engineering Advance",
+      "groupId": "22PifjsFhrkG",
+      "cost": 3500,
+      "price": 3500,
+      "isSelected": false,
+      "costCode": "Utilities - S",
+      "costType": "Other"
+    },
+    {
+      "id": "22PifjsFhrkP",
+      "name": "Title Report",
+      "groupId": "22PifjsFhrkN",
+      "cost": 0,
+      "price": 0,
+      "isSelected": false,
+      "costCode": "Permits",
+      "costType": "Other"
+    },
+    {
+      "id": "22PifjsFhrkS",
+      "name": "Project Management - Production",
+      "groupId": "22PifjsFhrkR",
+      "cost": 540,
+      "price": 756,
+      "isSelected": false,
+      "costCode": "Project Management - Production - L",
+      "costType": "Labor"
+    },
+    {
+      "id": "22PifjsFhrkT",
+      "name": "Design Consultant Coordination",
+      "groupId": "22PifjsFhrkR",
+      "cost": 540,
+      "price": 756,
+      "isSelected": false,
+      "costCode": "Design Consultant Coordination - L",
+      "costType": "Labor"
+    }
+  ]
+}

@@ -20,6 +20,9 @@ import {
   DEXTER_ENGINE_TOOLS,
   DEXTER_PRESENTATION_TOOLS,
   DEXTER_FINANCIAL_TOOLS,
+  DEXTER_JOB_EXAMPLES,
+  DEXTER_JOB_KEYWORDS,
+  DEXTER_JOB_TOOLS,
   DEXTER_GROUP_TOOLS,
   DEXTER_DEFAULT_CONFIG,
   DEXTER_LIMITS_V1,
@@ -244,6 +247,7 @@ async function runSeed(): Promise<void> {
     await addDexterFieldCatalogTools(dexter.id);
     await addDexterPresentationTools(dexter.id);
     await addDexterFinancialTools(dexter.id);
+    await addDexterJobTools(dexter.id);
   }
   const sam = await selectOne<AgentRow>("ai_agents", { filters: [eq("slug", SAM_SLUG)] });
   if (sam) {
@@ -686,6 +690,52 @@ async function upgradeSamLifecycle(samId: string) {
     published,
     config,
     `${SAM_LIFECYCLE_MARKER}: staff lifecycle checklist instructions, task statuses, and read-only lifecycle tools`,
+  );
+}
+
+const DEXTER_JOB_MARKER = "System: Dexter live job tools";
+const DEXTER_JOB_SPECIALIZATION =
+  "live answers about one job's budget, costs, margin, what-if cost changes, and vendor bill payment status; team workload from JobTread timecards";
+
+/**
+ * One-time: enable the live job tools and teach routing about job budget / bill / timecard
+ * questions. Also lets Dexter's answers post in public channels (owner decision 2026-12-04).
+ * Runs once (marker); admin edits made afterwards are kept.
+ */
+async function addDexterJobTools(dexterId: string) {
+  const versions = await agentDb().select<ConfigVersionRow>("ai_agent_config_versions", {
+    filters: [eq("agent_id", dexterId)],
+  });
+  const published = versions.find((v) => v.status === "published");
+  if (!published || versions.some((v) => v.status === "draft")) return;
+  if (versions.some((v) => (v.change_summary ?? "").startsWith(DEXTER_JOB_MARKER))) return;
+  const parsed = agentConfigSchema.safeParse(published.config);
+  if (!parsed.success) return;
+  const c = parsed.data;
+  const d = c.delegation;
+  // Stay inside the schema caps (60 keywords, 40 examples, 1500-char specialization) so a
+  // long admin-edited list can't make the published config invalid.
+  const next = agentConfigSchema.safeParse({
+    ...c,
+    tools: { ...c.tools, enabled: [...new Set([...c.tools.enabled, ...DEXTER_JOB_TOOLS])] },
+    delegation: {
+      ...d,
+      specialization: (d.specialization.includes("vendor bill")
+        ? d.specialization
+        : `${d.specialization.replace(/\.$/, "")}; ${DEXTER_JOB_SPECIALIZATION}.`
+      ).slice(0, 1500),
+      keywords: [...new Set([...d.keywords, ...DEXTER_JOB_KEYWORDS])].slice(0, 60),
+      positiveExamples: [...new Set([...d.positiveExamples, ...DEXTER_JOB_EXAMPLES])].slice(0, 40),
+      allowPublicChannelResults: true,
+    },
+  });
+  if (!next.success) return;
+  await publishSystemVersion(
+    dexterId,
+    versions,
+    published,
+    next.data,
+    `${DEXTER_JOB_MARKER}: job budget/margin, costs, what-if, vendor bills, team workload; job-question routing; public-channel answers — tools: ${DEXTER_JOB_TOOLS.join(", ")}`,
   );
 }
 

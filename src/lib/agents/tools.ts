@@ -22,6 +22,7 @@ import { REPORT_GROUP_TOOLS } from "./report-group-tools";
 import { REPORT_ENGINE_TOOLS } from "./report-engine-tools";
 import { REPORT_PRESENTATION_TOOLS } from "./report-presentation-tools";
 import { FINANCIAL_TOOLS } from "./financial-tools";
+import { JOB_TOOLS } from "./job-tools";
 import { REPORT_INTEL_TOOLS } from "./report-intel-tools";
 import { REPORT_TOOLS } from "./report-tools";
 import {
@@ -332,6 +333,7 @@ export const TOOL_REGISTRY: AgentTool[] = [
   ...REPORT_ENGINE_TOOLS,
   ...REPORT_PRESENTATION_TOOLS,
   ...FINANCIAL_TOOLS,
+  ...JOB_TOOLS,
   knowledgeSearch,
   onboardingTemplates,
   onboardingProgress,

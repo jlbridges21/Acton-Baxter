@@ -195,7 +195,8 @@ export type CheckKey =
   | "stale-opportunity"
   | "required-ghl-data"
   | "feed-health"
-  | "rulebook-health";
+  | "rulebook-health"
+  | "jobtread-sync-health";
 
 /**
  * Summary of a monitoring sweep.

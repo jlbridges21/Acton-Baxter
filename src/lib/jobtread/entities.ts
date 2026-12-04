@@ -199,6 +199,7 @@ export const SYNC_ENTITIES: SyncEntityDef[] = [
     privacy: "Prices are stored exactly as JobTread returns them; blanks stay blank.",
     usedFor: "Line-item pricing, budget vs. actual, model pricing detail.",
     connection: "costItems",
+    optionalColumns: ["document_id", "document_type", "document_status", "job_cost_item_id"],
     pageSize: 100,
     nodes: {
       id: {},
@@ -218,6 +219,11 @@ export const SYNC_ENTITIES: SyncEntityDef[] = [
       unit: relNamed,
       organizationCostItem: rel,
       isTaxable: {},
+      // Job cost items include lines on orders, POs, and bills; only document-less lines are
+      // the budget (JobTread's Budget page uses the same rule). jobCostItem links a document
+      // line back to its budget line.
+      document: { id: {}, type: {}, status: {} },
+      jobCostItem: rel,
     },
     normalize: (n, ctx) => ({
       id: String(n.id),
@@ -241,6 +247,10 @@ export const SYNC_ENTITIES: SyncEntityDef[] = [
       cost_type_id: relId(n.costType),
       cost_type_name: relName(n.costType),
       source_created_at: str(n.createdAt),
+      document_id: relId(n.document),
+      document_type: str((n.document as { type?: unknown } | null | undefined)?.type),
+      document_status: str((n.document as { status?: unknown } | null | undefined)?.status),
+      job_cost_item_id: relId(n.jobCostItem),
       synced_at: ctx.syncedAt,
       removed_at: null,
     }),
@@ -489,7 +499,8 @@ export const SYNC_ENTITIES: SyncEntityDef[] = [
       createdAt: {},
       job: rel,
       user: rel,
-      costCode: relNamed,
+      // Time entries have no costCode of their own; it comes from the budget line they're on.
+      costItem: { id: {}, costCode: { name: {} } },
     },
     normalize: (n, ctx) => ({
       id: String(n.id),
@@ -498,7 +509,7 @@ export const SYNC_ENTITIES: SyncEntityDef[] = [
       started_at: str(n.startedAt),
       ended_at: str(n.endedAt),
       minutes: num(n.minutes),
-      cost_code_name: relName(n.costCode),
+      cost_code_name: relName((n.costItem as { costCode?: unknown } | null | undefined)?.costCode),
       source_created_at: str(n.createdAt),
       synced_at: ctx.syncedAt,
       removed_at: null,

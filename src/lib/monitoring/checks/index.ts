@@ -6,6 +6,7 @@ import { staleOpportunityCheck } from "./stale-opportunity";
 import { requiredGhlDataCheck } from "./required-ghl-data";
 import { feedHealthCheck } from "./feed-health";
 import { rulebookHealthCheck } from "./rulebook-health";
+import { jobTreadSyncHealthCheck } from "./jobtread-sync-health";
 import type { MonitoringContext } from "../types";
 
 /**
@@ -17,7 +18,10 @@ export const ALL_CHECKS: MonitoringCheck[] = [
   requiredGhlDataCheck,
   feedHealthCheck,
   rulebookHealthCheck,
+  jobTreadSyncHealthCheck,
 ];
+
+const HEALTH_CHECKS = new Set(["feed-health", "rulebook-health", "jobtread-sync-health"]);
 
 /**
  * Get enabled checks based on settings.
@@ -32,7 +36,7 @@ export function getEnabledChecks(ctx: MonitoringContext): MonitoringCheck[] {
     const config = settings.check_configs[check.key];
 
     // Health checks default enabled
-    if (check.key === "feed-health" || check.key === "rulebook-health") {
+    if (HEALTH_CHECKS.has(check.key)) {
       if (config?.enabled === false) {
         continue;
       }

@@ -41,6 +41,8 @@ export type CostItemCacheRow = {
   unit_name?: string | null;
   source_cost_item_id?: string | null;
   is_taxable?: boolean | null;
+  /** Set for lines on an order, PO, invoice, or bill (migration 088); budget lines have none. */
+  document_id?: string | null;
   synced_at: string;
 };
 

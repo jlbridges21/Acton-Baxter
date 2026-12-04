@@ -576,6 +576,8 @@ export function loadCatalogContext() {
             filters: [{ col: "removed_at", op: "is_null" }],
             limit: 100_000,
           })
+          // Only budget/catalog lines: document lines (orders, POs, bills) would double count.
+          .then((rows) => rows.filter((r) => !r.document_id))
           .catch(() => [] as CostItemCacheRow[]),
         db.select<{ id: string; name: string; number: string | null }>("jt_jobs", {
           filters: [{ col: "removed_at", op: "is_null" }],

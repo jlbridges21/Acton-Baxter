@@ -89,7 +89,11 @@ describe("Dexter registration", () => {
       kind: "specialist",
     });
     expect(dexter.row.avatar_url).toBe("/baxter/Dexter.png");
-    expect(dexter.config.tools.enabled.every((t) => t.startsWith("reports_"))).toBe(true);
+    expect(
+      dexter.config.tools.enabled.every(
+        (t) => t.startsWith("reports_") || t.startsWith("jobtread_"),
+      ),
+    ).toBe(true);
     expect((await listDelegationTargets(baxter.row.id)).map((a) => a.row.slug)).toContain("dexter");
     expect(baxter.config.instructions.delegationGuidelines).toMatch(/Dexter/);
   });
