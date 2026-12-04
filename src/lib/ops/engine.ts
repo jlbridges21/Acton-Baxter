@@ -14,7 +14,7 @@ import { recordAudit } from "@/lib/agents/audit";
 import { loadAuthEmailsByUserIds } from "@/lib/auth/load-profile-display";
 import { agentDb, eq, inList, selectOne } from "@/lib/agents/store";
 import { AuthorizationError, NotFoundError, ValidationError } from "@/lib/errors";
-import { executeAction, proposeAction, type ActionRow } from "./actions";
+import { executeAction, proposeAction, type ActionRow, type QaFlagSummary } from "./actions";
 import {
   renderTemplate,
   ROLE_LABELS,
@@ -497,6 +497,10 @@ export async function startWorkflow(input: {
   >;
   /** Extra columns for the instance row (lifecycle summary). */
   extra?: Record<string, unknown>;
+  /** Compliance QA flags shown on the start approval (Sam package kit cases). */
+  qa?: QaFlagSummary[];
+  /** Extra evidence lines for the start approval. */
+  evidence?: string[];
 }): Promise<InstanceRow> {
   requireOps(input.access, "configure");
   if (input.idempotencyKey) {
@@ -581,8 +585,9 @@ export async function startWorkflow(input: {
     display: {
       target: input.subjectLabel,
       effect: `${def.steps.length} steps will begin; every message and system change still needs its own approval.`,
-      evidence: [input.reason].filter(Boolean),
+      evidence: [input.reason, ...(input.evidence ?? [])].filter(Boolean),
     },
+    qa: input.qa,
     mode: input.mode,
     risk: "medium",
     instanceId: instance!.id,
@@ -1638,5 +1643,10 @@ export async function sweepOperations(): Promise<Record<string, number>> {
   const registers = await sweepRegisters();
   const { sweepLifecycle } = await import("@/lib/hr-lifecycle/reminders");
   const lifecycle = await sweepLifecycle().catch(() => ({ lifecycleReminders: 0 }));
-  return { advanced: active.length, retried, reminders, dated, ...registers, ...lifecycle };
+  const { sweepKit } = await import("@/lib/hr-kit/service");
+  const kit = await sweepKit().catch((error: unknown) => {
+    console.warn("[ops] Sam package kit sweep failed", error);
+    return {};
+  });
+  return { advanced: active.length, retried, reminders, dated, ...registers, ...lifecycle, ...kit };
 }

@@ -1,0 +1,44 @@
+doc_id,document,package_folder,file,edition,source_url,recipient_rule,reverify_by,status
+G01,Form I-9,2_Government_Forms,01_Form_I-9.pdf,"01/20/25, exp 05/31/2027",https://www.uscis.gov/i-9,all hires,2027-01-01,current
+G02,Form W-4,2_Government_Forms,02_Form_W-4.pdf,2026,https://www.irs.gov/forms-pubs/about-form-w-4,all hires,2027-01-01,current
+G03,DE 4,2_Government_Forms,03_DE4_California_Withholding.pdf,Rev. 56 (1-26),https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de4.pdf,all hires,2027-01-01,current
+G04,Wage Theft Prevention Act notice (DLSE-NTE),2_Government_Forms,04_Wage_Theft_Notice_FILL_PER_HIRE.pdf,rev 11/2023,https://www.dir.ca.gov/dlse/LC_2810.5_Notice.pdf,non-exempt hires; manager fills per hire,2027-01-01,"current, template"
+G05,Know Your Rights notice,2_Government_Forms,05_Know_Your_Rights_Notice.pdf,2026,https://dir.ca.gov/dlse/Know-Your-Rights-Notice/Know-Your-Rights-Notice-English.pdf,all hires; all staff annually by Feb 1,2027-01-01,current
+G06,Workers' comp Time of Hire notice,2_Government_Forms,06_Workers_Comp_Time_of_Hire_Notice.pdf,DWC 2024,https://dir.ca.gov/dwc/DWCPamphlets/TimeOfHireNotice.pdf,all hires,2027-01-01,current
+G07,DE 2511 Paid Family Leave,2_Government_Forms,07_DE2511_Paid_Family_Leave.pdf,Rev. 23 (5-25),https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de2511.pdf,all hires,2027-01-01,current
+G08,DE 2515 Disability Insurance,2_Government_Forms,08_DE2515_Disability_Insurance.pdf,Rev. 68 (01-22),https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de2515.pdf,all hires,2027-01-01,current
+G09,CRD-185 Sexual Harassment,2_Government_Forms,09_CRD-185_Sexual_Harassment.pdf,2022,https://calcivilrights.ca.gov/publications/,all hires,2027-01-01,current
+G10,CRD CFRA pamphlet,2_Government_Forms,10_CRD_CFRA_Family_Leave.pdf,2022,https://calcivilrights.ca.gov/publications/,all hires (5+ employees),2027-01-01,current
+G11,CRD Pregnancy Rights,2_Government_Forms,11_CRD_Pregnancy_Rights.pdf,2025,https://calcivilrights.ca.gov/publications/,all hires (5+ employees),2027-01-01,current
+G12,CRD Survivors of Violence,2_Government_Forms,12_CRD_Survivors_of_Violence.pdf,Dec 2025,https://calcivilrights.ca.gov/publications/,all hires,2027-01-01,current
+G13,Paid Sick Leave notice,2_Government_Forms,13_Paid_Sick_Leave_Notice.pdf,1/2026,https://www.dir.ca.gov/dlse/Paid_Sick_Leave.htm,all hires,2027-01-01,current
+G14,IRS Notice 797 EITC,2_Government_Forms,14_IRS_Notice_797_EITC.pdf,Rev. 12-2026,https://www.irs.gov/forms-pubs/about-notice-797,all hires; year-end,2027-01-01,current
+G15,ACA Marketplace notice,review package C,15_ACA_Marketplace_Notice...pdf,OMB 1210-0149 exp 12-31-2026,https://www.dol.gov/agencies/ebsa/laws-and-regulations/laws/affordable-care-act/for-employers-and-advisers/coverage-options-notice,all hires within 14 days,2026-12-01,with HR: Part B
+G20,San Jose Minimum Wage notice,2_Government_Forms,20_San_Jose_Minimum_Wage_Notice.pdf,2026,https://www.sanjoseca.gov,staff working in San Jose,2026-07-01,current
+G21,LA City Minimum Wage and Sick Leave notice,2_Government_Forms,21_LA_City_Minimum_Wage_Sick_Leave_Notice.pdf,2026,https://wagesla.lacity.org,staff working in LA City,2026-07-01,current
+A01,Team Handbook,3_Acton_Documents,Team_Handbook_2024.pdf,2024,Acton,all hires,on statutory change,current; 2026 addendum with counsel
+A02,The Acton Way Poster,3_Acton_Documents,The_Acton_Way_Poster.pdf,Nov 2026,Acton,all hires,2027-01-01,current
+A03,Employment Application,3_Acton_Documents,Employment_Application.pdf,current,Acton,candidates,2027-01-01,current
+A04,Confidentiality Agreement (NDA),3_Acton_Documents,Confidentiality_Agreement_NDA.pdf,current,Acton,all hires,2027-01-01,current; employee version with counsel
+A05,Tool Policy EN/ES,3_Acton_Documents,Tool_Policy_EN_ES.docx,Nov 2026,Acton,all hires,2027-01-01,current
+A06,Equipment Loan Agreement,3_Acton_Documents,Equipment_Loan_Agreement_TEMPLATE.docx,Nov 2026,Acton,hires issued equipment; fill per hire,2027-01-01,"current, template"
+A07,Gasoline Purchase Receipt Policy,3_Acton_Documents,Gasoline_Purchase_Receipt_Policy.pdf,2022,Acton,company card holders,2027-01-01,current
+A08,Cell Phone Stipend $40,3_Acton_Documents,Cell_Phone_Stipend_Agreement_40.pdf,2022,Acton,field and office with personal phone,2027-01-01,current
+A09,Cell Phone and Internet Stipend $70,3_Acton_Documents,Cell_Phone_and_Internet_Stipend_Agreement_70.pdf,2022,Acton,remote,2027-01-01,current
+A10,Direct Deposit Authorization,3_Acton_Documents,Direct_Deposit_Authorization.pdf,current,QuickBooks,all hires with voided check,2027-01-01,current
+A11,Kaiser Enrollment Form,3_Acton_Documents,Kaiser_Enrollment_Form.pdf,Apr 2022,Kaiser,benefit-eligible hires,open enrollment,usable; current plan year requested
+A12,ChoiceBuilder Enrollment Form,3_Acton_Documents,ChoiceBuilder_Dental_Vision_Life_Enrollment_Form.pdf,eff. 7/1/2025,ChoiceBuilder,benefit-eligible hires,open enrollment,current
+A13,Principal 401k Kit,3_Acton_Documents,Principal_401k_Kit.pdf,2022,Principal,eligible hires,open enrollment,usable; current kit requested
+A14,"Offer letter, hourly FT",review package C,Acton_Offer_Letter_Hourly_FT_Template.docx,2021 wording,Acton,hourly hires,2027-01-01,with HR: two text fixes
+A15,Mutual Agreement to Arbitrate,review package A,Acton_ADU_Mutual_Agreement_to_Arbitrate_CURRENT.pdf,2023,Acton,all hires,on case law change,with counsel
+C01,Emergency Contact and Designation Form,4_Acton_Compliance_Forms,Emergency_Contact_and_Designation_Form.docx,Nov 2026,Acton,all hires,2027-01-01,current
+C02,IIPP Acknowledgment,4_Acton_Compliance_Forms,IIPP_Acknowledgment.docx,Nov 2026,Acton,all hires,2027-01-01,current; IIPP plan with COO
+C03,Heat Illness Training Record,4_Acton_Compliance_Forms,Heat_Illness_Training_Record.docx,Nov 2026,Acton,field roles,2027-01-01,current; plan with COO
+C04,WVPP Training Roster,4_Acton_Compliance_Forms,WVPP_Training_Roster.docx,"2024 program, blank",Acton,all hires; annual,2027-01-01,current
+C05,WVPP Incident Log,4_Acton_Compliance_Forms,WVPP_Incident_Log.pdf,2024,Acton,COO only; never in BambooHR,2027-01-01,current
+C06,WVPP Investigation Report,4_Acton_Compliance_Forms,WVPP_Investigation_Report.pdf,2024,Acton,COO only,2027-01-01,current
+S01,Kaiser Cal-COBRA Information Sheet,5_Separation_Packet,Kaiser_Cal-COBRA_Information_Sheet.pdf,current,Kaiser,separating employees; Kaiser administers Cal-COBRA (15 insured),policy renewal,current
+S02,DE 2320 For Your Benefit,5_Separation_Packet,(not yet downloaded),,https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de2320.pdf,separating employees,2027-01-01,missing
+S03,Notice to Employee as to Change in Relationship,5_Separation_Packet,(not yet downloaded),,https://edd.ca.gov/siteassets/files/about_edd/pdf/noticetoemployeeastochangeinrelationship.pdf,discharged or laid off,2027-01-01,missing
+S04,HIPP notice (DHCS 9061),5_Separation_Packet,(not yet downloaded),,https://www.dhcs.ca.gov,separating employees on group health,2027-01-01,missing
+X01,Carrier MPN notice,(none),,,workers' comp carrier,all hires,policy renewal,missing

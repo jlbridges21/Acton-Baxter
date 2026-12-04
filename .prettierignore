@@ -4,3 +4,7 @@ coverage
 playwright-report
 test-results
 package-lock.json
+
+# Sam package source files (COO-owned; byte-exact copies)
+Sam HR Bot
+reference-docs/hr/sam-package-2026

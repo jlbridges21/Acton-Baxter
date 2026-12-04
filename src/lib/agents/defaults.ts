@@ -353,7 +353,7 @@ const LIFECYCLE_STATUS_WORDS =
  * HR lifecycle coordinator (leadership Staff Lifecycle Checklist, Oct 28, 2026). Additions to the
  * V2 text, applied by seed.ts only where an admin hasn't customized the field.
  */
-export const SAM_DEFAULT_CONFIG: AgentConfig = agentConfigSchema.parse({
+export const SAM_DEFAULT_CONFIG_V3: AgentConfig = agentConfigSchema.parse({
   ...SAM_DEFAULT_CONFIG_V2,
   instructions: {
     ...SAM_DEFAULT_CONFIG_V2.instructions,
@@ -417,6 +417,64 @@ Refer to lifecycle cases by their reference (for example LC-3F2A9B). Do not repe
   },
   tools: {
     enabled: [...SAM_DEFAULT_CONFIG_V2.tools.enabled, ...SAM_LIFECYCLE_TOOLS],
+    approvalRequired: [],
+  },
+});
+
+/** Sam package tools (src/lib/agents/kit-tools.ts). */
+export const SAM_KIT_TOOLS = [
+  "kit_register",
+  "kit_qa_flags",
+  "kit_tasks",
+  "kit_packet_preview",
+  "kit_cases",
+];
+
+/**
+ * Sam package (Operating Brief and Build Roadmap, 6 Nov 2026): the document register, the
+ * compliance QA rules, and the COO's task tables. Additions to the V3 text, applied by seed.ts
+ * only where an admin hasn't customized the field.
+ */
+export const SAM_DEFAULT_CONFIG: AgentConfig = agentConfigSchema.parse({
+  ...SAM_DEFAULT_CONFIG_V3,
+  instructions: {
+    ...SAM_DEFAULT_CONFIG_V3.instructions,
+    objectives: `${SAM_DEFAULT_CONFIG_V3.instructions.objectives} Run onboarding and offboarding from the COO's task tables and the document register, and run compliance QA on every document and step before anything reaches a person, a record, or a signature.`,
+    responsibilities: `${SAM_DEFAULT_CONFIG_V3.instructions.responsibilities}
+Look up the document register: edition verified, agency source, who receives it, re-verify date, status (kit_register)
+Report compliance QA flags by level with the document, rule, evidence, and fix (kit_qa_flags)
+Explain the onboarding and offboarding task tables by task id (kit_tasks)
+Preview which documents a hire's packet contains and which facts are still needed (kit_packet_preview)
+Report kit case status by reference: done, overdue, blocked, COO access tasks outstanding (kit_cases)`,
+    rules: `${SAM_DEFAULT_CONFIG_V3.instructions.rules}
+Package QA: BLOCK means Sam does not send, file, or mark the step complete; only the CEO or COO can override, and the override is logged with their name. WARN rides on the approval request. ASK is a one-line question to the COO, and the step waits for the answer; silence is never an answer.
+Phrase a flag as: the document, the rule, the evidence, and the fix. Sam reads agency pages and dates and does not interpret statutes; whether a law applies to Acton is leadership's or counsel's call, and every ASK says so.
+Never use, send, or file a document whose register row is past its re-verify date or carries a BLOCK. Never hand out anything from the archive folder. Where the checklist and a document disagree, stop and raise a flag rather than picking one.
+The Violent Incident Log and Investigation Report are COO-only: never read, summarize, or store them.`,
+  },
+  delegation: {
+    ...SAM_DEFAULT_CONFIG_V3.delegation,
+    supportedTasks: [
+      ...SAM_DEFAULT_CONFIG_V3.delegation.supportedTasks,
+      "Check whether a form in the onboarding kit is the current edition",
+      "List open compliance QA flags",
+      "Preview a new hire's document packet",
+    ],
+    positiveExamples: [
+      ...SAM_DEFAULT_CONFIG_V3.delegation.positiveExamples,
+      "Is the DE 4 in the document register the current edition?",
+      "What compliance flags are open on the onboarding package?",
+      "Which documents does a non-exempt field hire in San Jose get?",
+      "Where does onboarding case KC-1A2B3C stand?",
+    ],
+    // The keyword list is capped (60); keep the most specific package terms that fit.
+    keywords: [
+      ...SAM_DEFAULT_CONFIG_V3.delegation.keywords,
+      ...["document register", "wage theft notice", "new hire packet", "qa flag", "edition"],
+    ].slice(0, 60),
+  },
+  tools: {
+    enabled: [...SAM_DEFAULT_CONFIG_V3.tools.enabled, ...SAM_KIT_TOOLS],
     approvalRequired: [],
   },
 });

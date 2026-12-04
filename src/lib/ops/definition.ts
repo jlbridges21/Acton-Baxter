@@ -231,6 +231,11 @@ export const stepDefinitionSchema = z.object({
     .custom<LifecycleItem>(isLifecycleItemLike, "Invalid lifecycle item metadata.")
     .nullable()
     .default(null),
+  /**
+   * Sam package task-table traceability (task id, owner text, kind, approval, evidence, deadline
+   * rule, Sam's role). Null for ordinary workflow steps.
+   */
+  kit: z.record(z.string(), z.unknown()).nullable().default(null),
 });
 export type StepDefinition = z.infer<typeof stepDefinitionSchema>;
 

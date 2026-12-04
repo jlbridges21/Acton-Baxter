@@ -16,6 +16,17 @@ Credentials live only in server environment variables and are never shown in the
 | **JobTread (timecards)** | Count time entries (read-only)                                                                                                                                                                                                                | Connected for reporting, but **0 time entries** exist  | Crews must log time in JobTread, and leadership must define the expected hours per employee, before completeness can be checked automatically                                                                                                  |
 | **Slack**                | Direct messages to Baxter users through the existing bot                                                                                                                                                                                      | Depends on the user mapping                            | Each recipient needs a `slack_user_mappings` link. Unmapped recipients become manual tasks                                                                                                                                                     |
 
+## Leadership approvals in Slack
+
+Every request Sam needs a decision on is posted once to the leadership channel. The CEO or COO approves or rejects it there or on the **Approvals** tab. Silence and elapsed time never count as approval.
+
+- **Setup:** set `SAM_LEADERSHIP_SLACK_CHANNEL` to the channel **ID**, such as `C0123ABCD`, and invite the Baxter bot to that channel. Slack must be enabled (`ENABLE_SLACK_INTEGRATION=true` and `SLACK_BOT_TOKEN`). If the variable isn't set, nothing is posted and decisions stay in the web app.
+- **Private channel only:** the message includes the approval's target, evidence, data changes and QA flags, which can name employees. Use a **private** channel whose only members are the CEO, the COO and the bot. Sam doesn't post anything beyond the approval request itself.
+- **Message:** the message shows the action, recipient or record, expected effect, evidence, data changes and QA flags grouped by level (BLOCK / ASK / WARN). It also shows the mode (test or live), the risk and who requested it. Its buttons are **Approve**, **Reject…** and **Open in Baxter**, which opens the Approvals tab.
+- **Who can decide:** the Slack user is mapped to their Baxter profile through `slack_user_mappings`, a linked Slack Search connection, or a matching email. Only the confirmed CEO or COO accounts can decide. Anyone else sees a private message saying only the CEO or COO can decide, and nothing changes.
+- **Override modal:** if a request carries a QA **BLOCK**, the Approve button reads **Approve (override)…** and opens a form. That form needs a reason of at least 10 characters. The approval is recorded as an override with the reason and the approver's name. **Reject…** opens a form with an optional note.
+- **After a decision:** the message is updated to show the outcome and who decided, and the Approve and Reject buttons are removed. Errors such as "already decided", "changed after it was submitted" or "superseded" are shown privately to the person who clicked.
+
 ## Behavior on failure
 
 | Response                      | What happens                                                                                                                    |

@@ -15,6 +15,8 @@ const bodySchema = z.object({
   note: z.string().trim().max(1000).nullable().optional(),
   subject: z.string().max(300).optional(),
   body: z.string().max(20_000).optional(),
+  /** Required to approve a Sam request that carries a compliance BLOCK (logged with the name). */
+  overrideReason: z.string().trim().max(1000).optional(),
 });
 
 export async function POST(request: Request, { params }: Params) {
@@ -32,6 +34,7 @@ export async function POST(request: Request, { params }: Params) {
       userId: ctx.user.id,
       note: input.note ?? null,
       editedPayload: { subject: input.subject, body: input.body },
+      override: input.overrideReason ? { reason: input.overrideReason } : null,
     });
     await recordAudit({
       actor: actorOf(ctx),

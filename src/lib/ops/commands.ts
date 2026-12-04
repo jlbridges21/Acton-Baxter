@@ -341,6 +341,7 @@ export const opsCommandSchema = z.discriminatedUnion("op", [
     actionId: id,
     decision: z.enum(["approved", "rejected"]),
     note: z.string().max(1000).nullable().default(null),
+    overrideReason: z.string().trim().max(1000).nullable().default(null),
   }),
   z.object({ op: z.literal("action_simulate"), actionId: id }),
   z.object({ op: z.literal("action_retry"), actionId: id }),
@@ -541,6 +542,7 @@ export async function runOpsCommand(ctx: AiContext, raw: unknown): Promise<unkno
         decision: cmd.decision,
         userId: ctx.user.id,
         note: cmd.note,
+        override: cmd.overrideReason ? { reason: cmd.overrideReason } : null,
       });
     }
     case "action_simulate":

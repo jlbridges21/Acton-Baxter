@@ -943,8 +943,26 @@ describe("Scenario 8 — recruitment", () => {
   it("routes BetterTeams publication to an approved manual task and books interviews without conflicts", async () => {
     await bootstrapLeadership();
     const hr = await access(HR_ID);
+    // SB 1162 (pay_scale QA): at 15+ employees a listing without a pay range is a BLOCK.
+    const noRange = await reg.saveVacancy({
+      values: { title: "Estimator (draft)", description: "Synthetic listing text" },
+      access: hr,
+      actorLabel: "HR",
+    });
+    const blocked = await reg.requestVacancyPublication(noRange.id, hr, "HR");
+    await expect(
+      decideApproval({
+        id: blocked.approval_request_id!,
+        decision: "approved",
+        userId: CEO_ID,
+        note: null,
+      }),
+    ).rejects.toThrow(/compliance BLOCK/);
     const v = await reg.saveVacancy({
-      values: { title: "Estimator", description: "Synthetic listing text" },
+      values: {
+        title: "Estimator",
+        description: "Synthetic listing text. Pay: $38 - $48 per hour.",
+      },
       access: hr,
       actorLabel: "HR",
     });

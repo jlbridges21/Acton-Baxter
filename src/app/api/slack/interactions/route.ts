@@ -12,6 +12,8 @@ import {
 /** Callback / action ids — keep as literals so the heavy feedback module stays dynamic. */
 const BAXTER_FEEDBACK_TELL_MORE_ACTION = "baxter_feedback_tell_more";
 const BAXTER_FEEDBACK_COMMENT_CALLBACK = "baxter_feedback_comment";
+/** Sam leadership approvals (src/lib/ops/slack-approvals.ts): action_ids and callback_ids. */
+const SAM_APPROVAL_PREFIX = "sam_approval_";
 
 export const runtime = "nodejs";
 
@@ -50,6 +52,44 @@ export async function POST(request: Request) {
     const payload = parseSlackInteractionPayload(rawBody);
     if (!payload) {
       return NextResponse.json({ ok: true });
+    }
+
+    // Sam leadership approvals — buttons and the override/reject modals. Authorization (CEO/COO
+    // only) is enforced in the handler; deciding + executing runs after the ack.
+    const isSamApproval =
+      (payload.type === "block_actions" &&
+        (payload.actions?.[0]?.action_id ?? "").startsWith(SAM_APPROVAL_PREFIX)) ||
+      (payload.type === "view_submission" &&
+        (payload.view?.callback_id ?? "").startsWith(SAM_APPROVAL_PREFIX));
+    if (isSamApproval) {
+      try {
+        const { handleSlackApprovalAction } = await import("@/lib/ops/slack-approvals");
+        const response = await handleSlackApprovalAction(payload, {
+          defer: (work) =>
+            after(async () => {
+              try {
+                await work();
+              } catch (error) {
+                console.error("[slack/interactions] sam approval async failed", error);
+              }
+            }),
+        });
+        return NextResponse.json(response);
+      } catch (error) {
+        console.error("[slack/interactions] sam approval failed", {
+          type: payload.type,
+          elapsedMs: Date.now() - requestStartedAt,
+          message: error instanceof Error ? error.message : String(error),
+        });
+        return NextResponse.json(
+          payload.type === "view_submission"
+            ? {
+                response_action: "errors",
+                errors: { reason: "Something went wrong — open the request in Baxter." },
+              }
+            : { ok: true },
+        );
+      }
     }
 
     // Baxter negative-feedback button — open modal while trigger_id is still valid.

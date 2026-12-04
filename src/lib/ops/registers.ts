@@ -886,8 +886,14 @@ export async function requestVacancyPublication(
   requireOps(access, "configure");
   const v = await selectOne<VacancyRow>("ops_vacancies", { filters: [eq("id", vacancyId)] });
   if (!v) throw new NotFoundError("Vacancy not found.");
+  // Compliance QA (pay_scale, SB 1162): a listing without a pay range BLOCKs at 15+ employees.
+  const { vacancyQa, summarizeFlags } = await import("@/lib/hr-kit/service");
+  const qa = summarizeFlags(
+    await vacancyQa({ title: v.title, text: v.description, payRange: null }).catch(() => []),
+  );
   await agentDb().update("ops_vacancies", [eq("id", v.id)], { status: "pending_approval" });
   return proposeAction({
+    qa,
     logicalKey: `vacancy:${v.id}`,
     actionType: "publish_vacancy",
     title: `Publish job: ${v.title}`,
@@ -1258,6 +1264,11 @@ export async function onRegisterActionSettled(action: ActionRow): Promise<void> 
   const ok = action.status === "succeeded";
   const declined = ["rejected", "cancelled", "superseded"].includes(action.status);
   switch (p.register) {
+    case "kit_version": {
+      const { onKitVersionSettled } = await import("@/lib/hr-kit/service");
+      await onKitVersionSettled(action);
+      return;
+    }
     case "survey":
       if (ok)
         await agentDb().update("ops_surveys", [eq("id", refId), eq("status", "pending_approval")], {

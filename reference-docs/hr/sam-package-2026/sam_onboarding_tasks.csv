@@ -1,0 +1,46 @@
+task_id,phase,task,owner,system,kind,depends_on,approval_required,evidence,deadline_rule,sam_role
+P01,Pre-boarding,Verify hire approval and wage,Manager,BambooHR,BHR task,,No,Approval recorded on hire event,Before offer,Reads hire event
+P02,Pre-boarding,"Send signed offer letter, resume, application to HR",Manager,BambooHR,BHR e-sign,P01,No,Offer letter signed in BambooHR,Before P04,Tracks
+P03,Pre-boarding,Fair Chance Act assessment if background check surfaces a conviction,COO,,Other system,P01,Yes: COO,Written assessment filed,Before P04,Tracks; BLOCK if unresolved
+P04,Pre-boarding,Create employee in BambooHR under correct entity; pick Office or Field template,HR,BambooHR,BHR task,P02,Yes: record write,Employee record exists with entity and template,3 business days before Day 1,Proposes record; writes on approval
+P05,Pre-boarding,"Assign New Hire Packet: personal details, W-4, I-9 Section 1 e-forms plus all e-sign documents per role track",HR,BambooHR,BHR e-form; BHR e-sign,P04,Yes: sends to employee,Packet assigned; each document status,3 business days before Day 1,Selects documents from register; QA each edition; assigns on approval
+P06,Pre-boarding,"Send welcome email: time, address, parking, dress code, bring I-9 documents and voided check",HR,Gmail,Other system,P04,Yes: external message,"Email sent, logged",3 business days before Day 1,Drafts; sends on approval
+P07,Pre-boarding,"Fill Wage Theft Prevention Act notice (non-exempt): pay, overtime rate, pay day, employer, carrier, policy",Manager,Form,Form then BHR e-sign,P04,Yes: document to employee,Signed notice in BambooHR,Before Day 1 (Labor Code 2810.5),Populates from approved pay data; uploads on approval
+P08,Pre-boarding,Set up payroll in QuickBooks with pay schedule,Finance,QuickBooks,Other system,P04,No,Finance confirms,Before first payroll,Routes task to finance contact; tracks confirmation
+P09,Pre-boarding,Order equipment; fill Equipment Loan Agreement inventory with serials and replacement costs,HR,Form,Form then BHR e-sign,P04,Yes: document,Agreement uploaded,Before Day 1,Populates from Tech Ops list
+P10,Pre-boarding,Order company credit card if role requires,HR,,BHR task,P04,Yes: COO,Card issued,Before Day 1,Tracks
+P11,Pre-boarding,"Prepare workspace, facility key, alarm code",HR,,BHR task,P04,No,Key log entry,Before Day 1,Tracks
+P12,Pre-boarding,Create Google Workspace account; add to staff@ and department group,Tech Ops,Google,Other system,P04,Yes: COO access grant,Account active; Access Register row,2 business days before Day 1,Posts COO access request; tracks; updates Access Register on confirmation
+P13,Pre-boarding,Create Slack account; add #general and department channel; manager picks project channels,Tech Ops,Slack,Other system,P12,Yes: COO access grant,Account active; Access Register row,2 business days before Day 1,Same as P12
+P14,Pre-boarding,Create JobTread user with role and jobs; confirm seat free,Tech Ops,JobTread,Other system,P04,Yes: COO access grant,Account active; Access Register row,2 business days before Day 1,Same as P12; ASK if no seat
+P15,Pre-boarding,"Build role track accounts: Revit, Bluebeam, GoHighLevel, Webflow, social platforms, per role",Tech Ops,Various,Other system,P04,Yes: COO access grant,Access Register rows,2 business days before Day 1,Builds list from role track; same as P12
+P16,Pre-boarding,Test every login,Tech Ops,Various,BHR task,P12;P13;P14;P15,No,Tech Ops confirms,1 business day before Day 1,Tracks
+P17,Pre-boarding,Order business cards; draft staff announcement,Marketing,,BHR task,P04,No,Confirmation,Day 1,Tracks
+D01,Day 1,"I-9 Section 2: HR inspects original documents in person, completes in BambooHR",HR,BambooHR,In person,P05,No,Section 2 complete in BambooHR,Within 3 business days of start (federal),Opens Day 1; reminds Day 2; BLOCK Day 3
+D02,Day 1,Confirm W-4 and DE 4 signed; chase open packet items,HR,BambooHR,BHR e-form; BHR e-sign,P05,Chase message: yes,Both signed,Day 1,Tracks status; chases via Baxter
+D03,Day 1,"Confirm every notice acknowledgment signed: Know Your Rights, emergency contact designation, Time of Hire, MPN, DE 2511, DE 2515, CRD-185, CFRA, PDL, Survivors, Paid Sick Leave, EITC, ACA, city notices",HR,BambooHR,BHR e-sign,P05,Chase message: yes,All acknowledgments signed,Day 1; ACA within 14 days,Tracks; chases
+D04,Day 1,Handbook 2024 plus addendum acknowledgment signed,HR,BambooHR,BHR e-sign,P05,Chase: yes,Signed,Day 1,Tracks
+D05,Day 1,"Acton agreements signed: Arbitration, NDA, Tool Policy, Emergency Contact and Designation, Gasoline Policy (card holders), stipend acknowledgment; Equipment Loan and Direct Deposit uploaded",HR,BambooHR,BHR e-sign; Form,P05;P09,Chase: yes,All signed or uploaded,Day 1,Tracks
+D06,Day 1,"Give benefits packets: Kaiser, ChoiceBuilder, Principal 401k; note enrollment deadline",HR,Form,Form,P04,No,Deadline recorded,Day 1,Tracks deadline; reminds at 50 percent of window
+D07,Day 1,"Non-exempt: explain meal and rest periods, timekeeping; clock in",HR,JobTread,Other system,P04,No,Timecard exists,Day 1,Tracks
+D08,Day 1,IIPP orientation; IIPP Acknowledgment signed; date logged in BambooHR Training,HR or COO,BambooHR,BHR e-sign; BHR Training,P05,Yes: training record write,Signed; training record,Day 1 (8 CCR 3203),Schedules; writes training date on HR confirmation
+D09,Day 1,WVPP training; roster signed on paper; date logged with 1-year reminder,HR or COO,Form; BambooHR Training,Form then BHR Training,P05,Yes: training record write,Roster scan; training record,Day 1 (Labor Code 6401.9); annual,Same as D08
+D10,Day 1,Field roles: Heat Illness training before outdoor work; record signed; PPE listed on Equipment Loan,COO,Form; BambooHR Training,Form then BHR Training,P05,Yes: training record write,Record scan; training record,Before any outdoor work (8 CCR 3395),Same as D08; BLOCK outdoor assignment until done
+D11,Day 1,"CEO welcome: Acton story, Acton Way poster",CEO,,BHR task,P04,No,Task ticked,Day 1,Tracks
+D12,Day 1,"Tools session: sign in to Gmail, Slack, JobTread, Drive, role track apps; 2FA; phone extension",Tech Ops,Various,Other system,P16,No,Task ticked,Day 1,Tracks
+D13,Day 1,Baxter intro fires in Slack; email copy sent,Tech Ops,Slack,Other system,P13,No,Sequence delivered,Day 1,Confirms delivery; alerts Tech Ops if not
+D14,Day 1,"Review 30/60/90 plan, hours, time off, mileage, dress code; issue key and alarm code; publish phone list; staff announcement",Manager; HR; Marketing,,BHR task,P04,No,Task ticked; key log,Day 1,Tracks
+D15,Day 1,"End of day: every e-sign item signed, every Form scanned; open items get chase dates",HR,BambooHR,BHR task,D01-D14,No,Document list reviewed,Day 1,Posts Day 1 status to COO
+W01,Week 1,Baxter video walkthrough sent,Tech Ops,Slack,Other system,D13,No,Sent,Day 3,Tracks
+W02,Week 1,Live 30-minute Baxter session; checkpoint task completed and confirmed in Slack,Tech Ops,Baxter,Other system,W01,No,Checkpoint confirmed,Week 1,Tracks; ticks BambooHR task on confirmation
+W03,Week 1,Submit Kaiser and ChoiceBuilder enrollment forms to carriers,HR,Carriers,Other system,D06,No,Submission confirmation,Week 1,Tracks
+W04,Week 1,Add employee to QuickBooks Payroll; anniversary on time off calendar,HR,QuickBooks; BambooHR,Other system; BHR task,P08,No,Finance confirms,Week 1,Routes to finance; tracks
+W05,Week 1,Manager end-of-week check-in,Manager,,BHR task,D14,No,Task ticked,Day 5,Reminds
+M01,Within 20 days,DE 34 new employee report filed with EDD,Finance,QuickBooks,Other system,W04,No,Finance confirms,20 days from start (CA),Routes; reminds Day 10; BLOCK Day 15 if unconfirmed
+M02,Day 30,Benefits enrollment confirmed; access and equipment gaps closed,HR; Tech Ops,BambooHR,BHR task,W03,No,Confirmed,Day 30,Reminds
+M03,Day 30,30-day check-in; Baxter feedback routed to Tech Ops,Manager,BambooHR Performance,BHR Performance,W05,No,Review saved,Day 30,Opens task; reminds
+M04,Within 6 months,Harassment prevention training completed (1 hr; 2 hr supervisors); certificate uploaded; 2-year reminder,HR,Training vendor; BambooHR Training,Other system then BHR Training,P04,Yes: training record write,Certificate; training record,6 months from hire (Gov Code 12950.1),Opens at hire; reminds month 4; BLOCK month 6; writes record on upload
+M05,Day 60,Mid-plan review; expanded ownership; peer feedback,Manager,BambooHR Performance,BHR Performance,M03,No,Review saved,Day 60,Opens task; reminds
+M06,Day 90,Formal review; next-quarter goals; introductory period outcome in writing,Manager,BambooHR Performance,BHR Performance,M05,No,Review saved,Day 90,Opens task; reminds
+M07,Day 90,Onboarding survey launched; aggregated report,HR,BambooHR Surveys,BHR Surveys,M06,Yes: survey launch,Aggregated report,Day 90,Launches on approval; reports
+M08,Day 90,Close onboarding: verify every task has evidence; completion report to COO,HR,BambooHR,BHR task,M01-M07,Yes: COO sign-off,Completion report,Day 90,Verifies; posts report; closes on approval

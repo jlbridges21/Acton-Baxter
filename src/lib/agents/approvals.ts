@@ -78,6 +78,11 @@ export async function decideApproval(input: {
   note: string | null;
   /** Optional human edits to a draft before approving. */
   editedPayload?: { subject?: string; body?: string };
+  /**
+   * A CEO/COO override of a compliance BLOCK flag carried by a Sam request. Required to approve
+   * a request whose QA result is blocking; logged with the approver's name.
+   */
+  override?: { reason: string } | null;
 }): Promise<ApprovalRow> {
   const approval = await getApproval(input.id);
   if (!approval) throw new NotFoundError("Approval request not found");
@@ -90,7 +95,7 @@ export async function decideApproval(input: {
         "Sam's actions can't be edited during approval. Reject it and ask for a revised request.",
       );
     const { handleOpsApprovalDecision } = await import("@/lib/ops/actions");
-    await handleOpsApprovalDecision(approval, input.decision, input.userId);
+    await handleOpsApprovalDecision(approval, input.decision, input.userId, input.override ?? null);
   }
   // Dexter data-sync requests from non-admins: only an administrator's approval runs them.
   const isDataSync = approval.action_type.startsWith("data_sync.");
@@ -118,7 +123,19 @@ export async function decideApproval(input: {
   if (!updated) throw new ValidationError("This request was already decided.");
   if (isOps) {
     const { afterOpsApprovalDecision } = await import("@/lib/ops/actions");
-    await afterOpsApprovalDecision(approval.id, input.decision, input.userId);
+    await afterOpsApprovalDecision(
+      approval.id,
+      input.decision,
+      input.userId,
+      input.override ?? null,
+    );
+    // Best effort: show the outcome on the leadership Slack message, if one was posted.
+    try {
+      const { refreshLeadershipMessage } = await import("@/lib/ops/slack-approvals");
+      await refreshLeadershipMessage(approval.id);
+    } catch (error) {
+      console.warn("[approvals] leadership Slack refresh failed", error);
+    }
   }
 
   if (isDataSync && input.decision === "approved") {

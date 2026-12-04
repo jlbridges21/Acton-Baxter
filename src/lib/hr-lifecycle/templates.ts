@@ -86,6 +86,7 @@ function stepFor(item: LifecycleItem, phase: LifecyclePhase): StepDefinition {
     action: { type: null, settings: {} },
     waitOffsetDays: null,
     lifecycle: item,
+    kit: null,
   };
 }
 

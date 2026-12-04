@@ -1,0 +1,94 @@
+{
+  "version": "2026-11-06",
+  "flag_semantics": {
+    "BLOCK": "Do not send, file, or complete; CEO or COO override only, logged",
+    "WARN": "Proceed on approval; warning text in the request; 3 WARNs on one document in 90 days escalate to COO",
+    "ASK": "One-line question to COO; silence is not an answer"
+  },
+  "rules": [
+    {
+      "id": "edition_match",
+      "test": "Government form or notice edition differs from the agency page, or register row is past reverify_by",
+      "flag": "BLOCK",
+      "clears_when": "Current edition loaded and register updated"
+    },
+    {
+      "id": "expired_form",
+      "test": "Form carries an expiration date in the past",
+      "flag": "BLOCK",
+      "clears_when": "Current edition loaded"
+    },
+    {
+      "id": "stale_date",
+      "test": "Document dated before 2024-01-01 that is not a signed historical record",
+      "flag": "WARN",
+      "clears_when": "Owner confirms current or replaces"
+    },
+    {
+      "id": "statutory_delta",
+      "test": "Document predates a listed California change touching its subject (sick leave 2024-01, reproductive loss 2024-01, cannabis 2024-01, WVPP 2024-07, Know Your Rights 2026-02, emergency contact 2026-03, stay-or-pay void 2026-01, plus any change leadership adds)",
+      "flag": "WARN",
+      "clears_when": "Document revised or addendum issued"
+    },
+    {
+      "id": "renamed_reference",
+      "test": "Document references DFEH, ViewMyPaycheck, BuilderTrend, HubSpot, or any name the register marks retired",
+      "flag": "WARN",
+      "clears_when": "Reference updated"
+    },
+    {
+      "id": "headcount_threshold",
+      "test": "Step depends on a threshold (5, 15, 20, 75) and current BambooHR headcount is within 2 of it or unknown",
+      "flag": "ASK",
+      "clears_when": "COO states headcount"
+    },
+    {
+      "id": "local_ordinance",
+      "test": "Employee work city is San Jose, Los Angeles, or another city with a wage ordinance and no city notice is in the packet",
+      "flag": "BLOCK",
+      "clears_when": "City notice added to packet"
+    },
+    {
+      "id": "deadline_arithmetic",
+      "test": "I-9 Section 2 3 business days; DE 34 20 days; harassment training 6 months; final pay same day or 72 hours; ACA 14 days",
+      "flag": "BLOCK if missed; WARN at 50 percent of window",
+      "clears_when": "Step evidenced before deadline"
+    },
+    {
+      "id": "wage_deduction",
+      "test": "Any document or step that would deduct from wages for property, training, or loss",
+      "flag": "BLOCK",
+      "clears_when": "Counsel confirms or clause removed"
+    },
+    {
+      "id": "pay_scale",
+      "test": "Job listing without a pay range when headcount is 15 or more (Acton is at or above 15 as of 2026-11-06)",
+      "flag": "BLOCK",
+      "clears_when": "Pay range added"
+    },
+    {
+      "id": "personal_data_in_template",
+      "test": "Template carries a prior employee's name, equipment, or data",
+      "flag": "BLOCK",
+      "clears_when": "Template scrubbed"
+    },
+    {
+      "id": "entity_mismatch",
+      "test": "Document names a different legal entity than the employee record",
+      "flag": "BLOCK",
+      "clears_when": "Corrected"
+    },
+    {
+      "id": "counsel_pending",
+      "test": "Register marks the document counsel review pending",
+      "flag": "WARN on each use",
+      "clears_when": "COO records counsel confirmation"
+    },
+    {
+      "id": "unknown_document",
+      "test": "Checklist references a document not in the register",
+      "flag": "ASK",
+      "clears_when": "Document added to register or step removed"
+    }
+  ]
+}

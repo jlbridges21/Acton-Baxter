@@ -1,0 +1,26 @@
+id,status,document,evidence,clears_when
+1,CLEARED 2026-11-05,Form I-9,2019 edition expired 2022,"01/20/25 edition verified, in kit"
+2,CLEARED 2026-11-05,Form W-4,2020 edition,"2026 verified, in kit"
+3,CLEARED 2026-11-05,DE 4,2018 Rev. 46,"Rev. 56 verified, in kit"
+4,CLEARED 2026-11-05,Time of Hire Notice,2013; misnamed WC MPN,"2024 DWC edition verified, in kit"
+5,PARTLY CLEARED,Required notices and forms,Not in Acton materials,Government notices in kit; Acton forms built. Open: IIPP and Heat Illness plans with COO; WVPP plan text to be located in BambooHR
+6,CLEARED 2026-11-05,DE 2511,Rev. 15 (2018),Rev. 23 verified
+7,CLEARED 2026-11-05,DE 2515,Rev. 65 (2017),Rev. 68 verified
+8,CLEARED 2026-11-05,DFEH-185,2017,CRD-185 2022 verified
+9,WARN,Employee Handbook,"2024; predates reproductive loss, cannabis, WVPP, SB 294 changes",2026 addendum with counsel
+10,WARN,Mutual Agreement to Arbitrate,Counsel review pending,COO records counsel confirmation
+11,CLEARED 2026-11-05,Equipment Loan Agreement,Prior employee data; deduction clause,2026 template in use
+12,CLEARED 2026-11-05,Stipend acknowledgments,Amounts unknown,$40 and $70 agreements on file
+13,WARN,ViewMyPaycheck instructions,2014; discontinued,Workforce instructions with Tech Ops
+14,WARN,Holiday calendar,2025 on file,2026 draft with COO
+15,WARN,Kaiser form 2022; Principal kit 2022,Plan-year currency unknown,Carriers confirm; ChoiceBuilder form current
+16,PARTLY CLEARED,Headcount,15 insured; at or above 15 employees,SB 1162 and Cal-COBRA resolved; exact count for 20 and 75 thresholds still needed
+17,ASK,BT (BuilderTrend),Listed on 2023 checklist,COO confirms retirement
+18,ASK,LA staff work city,Decides LA City notices,COO states locations
+19,CLEARED 2026-11-05,"ADU Action Plan, PALO Template",Not HR documents,Removed from packet
+20,WARN,WVPP,Forms exist; plan text not in package,Locate 2024 plan in BambooHR
+21,WARN,NDA,Commercial mutual NDA; no whistleblower or DTSA notice; lists compensation as confidential,Counsel decides on employee version
+22,BLOCK,Wage Theft notice,Blank template; must be completed per hire,Manager fills per hire; Sam populates once pay data is in BambooHR
+23,WARN,ACA Marketplace notice,Part B blank; OMB approval expires 2026-12-31,HR fills Part B; re-download in December
+24,WARN,Separation packet,"DE 2320, Change in Relationship, HIPP not downloaded",HR downloads from register URLs
+25,WARN,Carrier MPN notice,Not on file,HR requests from carrier

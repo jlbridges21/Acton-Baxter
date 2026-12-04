@@ -23,7 +23,7 @@ import { AuthorizationError, NotFoundError, ValidationError } from "@/lib/errors
 import { ACTION_LABELS, type AnyAction } from "./definition";
 import { getOpsDocument, readOpsDocumentBytes, setDocumentStatus } from "./documents";
 import {
-  bambooUpdateEmployee,
+  bambooWrite,
   calendarCreateEvent,
   docusignSend,
   driveUpload,
@@ -150,6 +150,11 @@ export async function proposeAction(input: {
   stepId?: string | null;
   entityId?: string | null;
   requestedBy: { userId: string | null; label: string };
+  /**
+   * Compliance QA flags from step 2 (Prepare). They ride on the approval request; a BLOCK means
+   * the request can only be approved with a logged CEO/COO override, and is never autonomous.
+   */
+  qa?: QaFlagSummary[];
 }): Promise<ActionRow> {
   const hash = hashAction(input.actionType, input.payload, input.mode);
   const baseKey = `${input.logicalKey}:${hash.slice(0, 16)}`;
@@ -206,8 +211,10 @@ export async function proposeAction(input: {
     executed_at: null,
   });
 
+  const qa = input.qa ?? [];
+  const blocking = qa.some((f) => f.level === "BLOCK");
   const rule =
-    input.mode === "live"
+    input.mode === "live" && !blocking && !qa.some((f) => f.level === "ASK")
       ? await autonomyRule(
           input.actionType,
           await workflowKeyFor(input.instanceId ?? null),
@@ -248,6 +255,7 @@ export async function proposeAction(input: {
       mode: input.mode,
       requestedBy: input.requestedBy.label,
       risk: input.risk ?? "medium",
+      qa: { flags: qa, blocking },
     },
     requestedForUserId: null,
   });
@@ -264,9 +272,34 @@ export async function proposeAction(input: {
     targetType: "ops_action",
     targetId: action!.id,
     summary: `${ACTION_LABELS[input.actionType]} proposed: ${input.title}`,
-    details: { approvalId: approval.id, mode: input.mode },
+    details: { approvalId: approval.id, mode: input.mode, qaFlags: qa.length, blocking },
   });
+  // Best effort: also post the request to the leadership Slack channel (never blocks proposing).
+  try {
+    const { postApprovalToLeadership } = await import("./slack-approvals");
+    await postApprovalToLeadership(approval.id);
+  } catch (error) {
+    console.warn("[ops] leadership Slack post failed", error);
+  }
   return linked!;
+}
+
+/** A QA flag as carried on an approval request (see src/lib/hr-kit/qa.ts). */
+export type QaFlagSummary = {
+  key: string;
+  ruleId: string;
+  level: "BLOCK" | "WARN" | "ASK";
+  subject: string;
+  message: string;
+  clearsWhen: string;
+};
+
+function qaOf(approval: { payload: Record<string, unknown> }): {
+  flags: QaFlagSummary[];
+  blocking: boolean;
+} {
+  const qa = approval.payload?.qa as { flags?: QaFlagSummary[]; blocking?: boolean } | undefined;
+  return { flags: qa?.flags ?? [], blocking: !!qa?.blocking };
 }
 
 /**
@@ -281,6 +314,7 @@ export async function handleOpsApprovalDecision(
   },
   decision: "approved" | "rejected",
   deciderId: string,
+  override: { reason: string } | null = null,
 ): Promise<void> {
   const roles = await getOpsRoles();
   if (deciderId !== roles.ceo && deciderId !== roles.coo) {
@@ -300,6 +334,11 @@ export async function handleOpsApprovalDecision(
     throw new ValidationError(
       "The action changed since approval was requested; a new approval is needed.",
     );
+  const qa = qaOf(approval);
+  if (decision === "approved" && qa.blocking && (override?.reason.trim().length ?? 0) < 10)
+    throw new ValidationError(
+      "This request carries a compliance BLOCK. Approving it is an override: give a reason (at least 10 characters). The override is logged with your name.",
+    );
 }
 
 /** After the approval row is updated: move the action on (and run it if approved). */
@@ -307,12 +346,30 @@ export async function afterOpsApprovalDecision(
   approvalId: string,
   decision: "approved" | "rejected",
   deciderId: string,
+  override: { reason: string } | null = null,
 ): Promise<void> {
   const approval = await selectOne<ApprovalRow & { ops_action_id: string | null }>(
     "ai_approval_requests",
     { filters: [eq("id", approvalId)] },
   );
   if (!approval?.ops_action_id) return;
+  const qa = qaOf(approval);
+  if (decision === "approved" && qa.blocking && override) {
+    const { recordQaOverride } = await import("@/lib/hr-kit/service");
+    await recordQaOverride({
+      approvalId,
+      actionId: approval.ops_action_id,
+      flags: qa.flags.filter((f) => f.level === "BLOCK"),
+      deciderId,
+      reason: override.reason,
+    });
+  }
+  if (decision === "approved") {
+    const { recordQaUse } = await import("@/lib/hr-kit/service");
+    await recordQaUse(qa.flags, approvalId).catch((error: unknown) =>
+      console.warn("[ops] QA use tracking failed", error),
+    );
+  }
   const [action] = await agentDb().update<ActionRow>(
     "ops_actions",
     [eq("id", approval.ops_action_id), eq("status", "pending_approval")],
@@ -441,7 +498,8 @@ async function runHandler(action: ActionRow): Promise<Record<string, unknown>> {
       return { sent: sent.length };
     }
     case "bamboohr_update":
-      return bambooUpdateEmployee(String(p.employeeId), p.changes as Record<string, string>);
+      // Allowlisted, approval-bound BambooHR writes (see bambooWrite for the operations).
+      return bambooWrite(p, action.idempotency_key);
     case "calendar_event":
       return calendarCreateEvent({
         calendarId: String(p.calendarId),

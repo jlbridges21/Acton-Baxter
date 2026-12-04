@@ -1,7 +1,9 @@
 /**
  * BambooHR OAuth scopes Baxter may request. Names are taken verbatim from BambooHR's API
- * reference (security schemes on each endpoint) and the OpenID Connect page. Read-only only:
- * no `.write`, compensation, identification, protected-info, address, or dependent scopes.
+ * reference (security schemes on each endpoint) and the OpenID Connect page. The default connect
+ * flow is read-only: no `.write`, compensation, identification, protected-info, address, or
+ * dependent scopes. Write scopes live in WRITE_SCOPE_GROUPS and are requested only when the COO
+ * reconnects with those groups named explicitly (on demand, per approved operation).
  * Shared by the server and the connection UI.
  */
 
@@ -93,17 +95,78 @@ export const SCOPE_GROUPS: ScopeGroup[] = [
   },
 ];
 
+/**
+ * Write scopes for the approved Sam operations (Sam Operating Brief, 6 Nov 2026). Never part of the
+ * default connect flow: each group is requested only when named explicitly (e.g. the OAuth start
+ * route's `?groups=write_job,write_contact`). Names verified against BambooHR's API reference
+ * (Create/Update Employee, Upload Employee File, Create Employee Training Record), 2026-12-02.
+ */
+export const WRITE_SCOPE_GROUPS: ScopeGroup[] = [
+  {
+    key: "write_name",
+    label: "Write: employee names",
+    scopes: ["employee:name.write"],
+    why: "POST /api/v1/employees (create) and /employees/{id} — first/last/preferred name only.",
+    optional: true,
+  },
+  {
+    key: "write_job",
+    label: "Write: job information",
+    scopes: ["employee:job.write"],
+    why: "Hire date (at creation), job title, department, division, location.",
+    optional: true,
+  },
+  {
+    key: "write_contact",
+    label: "Write: work contact",
+    scopes: ["employee:contact.write"],
+    why: "Work email, work phone, extension.",
+    optional: true,
+  },
+  {
+    key: "write_files",
+    label: "Write: employee files",
+    scopes: ["employee:file", "employee:file.write"],
+    why: "POST /api/v1/employees/{id}/files — upload approved signed documents (read lists categories and prevents duplicates).",
+    optional: true,
+  },
+  {
+    key: "write_training",
+    label: "Write: training records",
+    scopes: ["training", "training.write"],
+    why: "POST /api/v1/training/record/employee/{id} — record IIPP, WVPP, Heat Illness, harassment-prevention completions.",
+    optional: true,
+  },
+];
+
 export const DEFAULT_SCOPE_GROUPS = SCOPE_GROUPS.filter((g) => !g.optional).map((g) => g.key);
 
-/** Scopes Baxter must never request in this phase. */
+/** Scopes Baxter must never request in the read-only groups. */
 export const FORBIDDEN_SCOPE =
   /(\.write$|compensation|identification|protected_info|sensitive_employee|dependent|demographic|vaccination|creditcards|encrypted|management)/;
 
+/** Write scopes Baxter must never request, even on demand (broad or sensitive). */
+export const FORBIDDEN_WRITE_SCOPE =
+  /(^employee\.write$|compensation|identification|protected_info|sensitive_employee|dependent|demographic|vaccination|creditcards|encrypted|management|payroll|emergency|assets|photo|education)/;
+
+/**
+ * Scopes for a connect request: the default read groups, any optional read groups named, and any
+ * write groups named explicitly (write groups are never implied).
+ */
 export function scopesFor(groupKeys: string[]): string[] {
   const keys = new Set([...DEFAULT_SCOPE_GROUPS, ...groupKeys]);
-  return [...new Set(SCOPE_GROUPS.filter((g) => keys.has(g.key)).flatMap((g) => g.scopes))].filter(
-    (s) => !FORBIDDEN_SCOPE.test(s),
-  );
+  const read = SCOPE_GROUPS.filter((g) => keys.has(g.key))
+    .flatMap((g) => g.scopes)
+    .filter((s) => !FORBIDDEN_SCOPE.test(s));
+  return [...new Set([...read, ...writeScopesFor(groupKeys)])];
+}
+
+/** Scopes for explicitly named write groups only. */
+export function writeScopesFor(groupKeys: string[]): string[] {
+  const keys = new Set(groupKeys);
+  return [
+    ...new Set(WRITE_SCOPE_GROUPS.filter((g) => keys.has(g.key)).flatMap((g) => g.scopes)),
+  ].filter((s) => !FORBIDDEN_WRITE_SCOPE.test(s));
 }
 
 /** Requested scopes not present in the granted list. */

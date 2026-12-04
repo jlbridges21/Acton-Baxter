@@ -40,7 +40,7 @@ import {
   resetBambooFieldCacheForTests,
 } from "@/lib/bamboohr/service";
 import { employeeView } from "@/lib/bamboohr/views";
-import { assertBambooWriteAllowed, BAMBOOHR_WRITES_ENABLED } from "@/lib/bamboohr/writes";
+import { assertBambooWriteAllowed, bambooWritesEnabled } from "@/lib/bamboohr/writes";
 import { resetOpsOrgForTests, getOpsAccess, setDecision } from "@/lib/ops/org";
 import { getReportStore } from "@/lib/research/report-store";
 import { ADMIN_ID, EMPLOYEE_ID, HR_ID, setupAgentTestEnv } from "./agents-test-helpers";
@@ -542,7 +542,7 @@ describe("read-only data access", () => {
     const hr = await getBambooAccess(req(HR_ID));
     await employeeView(hr, "101", { include: ["files", "onboarding"] });
     expect(calls.filter((c) => c.url.includes("/api/v1/") && c.method !== "GET")).toEqual([]);
-    expect(BAMBOOHR_WRITES_ENABLED).toBe(false);
+    expect(bambooWritesEnabled()).toBe(false);
     expect(() => assertBambooWriteAllowed("update job title")).toThrow(/turned off/);
   });
 });

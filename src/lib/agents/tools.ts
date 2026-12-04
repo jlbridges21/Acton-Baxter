@@ -16,6 +16,7 @@ import { createApproval } from "./approvals";
 import { searchAgentKnowledge } from "./knowledge";
 import { BAMBOOHR_TOOLS } from "./bamboohr-tools";
 import { DATA_SYNC_TOOLS } from "./data-sync-tools";
+import { KIT_TOOLS } from "./kit-tools";
 import { LIFECYCLE_TOOLS } from "./lifecycle-tools";
 import { OPS_TOOLS } from "./ops-tools";
 import { REPORT_GROUP_TOOLS } from "./report-group-tools";
@@ -328,6 +329,7 @@ export const TOOL_REGISTRY: AgentTool[] = [
   ...OPS_TOOLS,
   ...BAMBOOHR_TOOLS,
   ...LIFECYCLE_TOOLS,
+  ...KIT_TOOLS,
   ...REPORT_GROUP_TOOLS,
   ...DATA_SYNC_TOOLS,
   ...REPORT_ENGINE_TOOLS,
