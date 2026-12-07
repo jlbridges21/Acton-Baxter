@@ -1,0 +1,1722 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Baxter Architecture Map</title>
+    <style>
+      :root {
+        --navy: #0b1f3a;
+        --yellow: #f5c518;
+        --bg: #f6f7f9;
+        --panel: #ffffff;
+        --ink: #0f172a;
+        --muted: #5b6475;
+        --line: #e2e6ec;
+        --chip: #eef1f6;
+        --accent: #0b1f3a;
+        --accent-ink: #ffffff;
+        --warn: #b45309;
+        --warn-bg: #fff7e6;
+        --ok: #15803d;
+        --ok-bg: #ecfdf3;
+        --bad: #b91c1c;
+        --bad-bg: #fef2f2;
+        --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0a1220;
+          --panel: #111b2e;
+          --ink: #e6ebf3;
+          --muted: #9aa6ba;
+          --line: #22304a;
+          --chip: #1a2740;
+          --accent: #f5c518;
+          --accent-ink: #0b1f3a;
+          --warn: #fbbf24;
+          --warn-bg: #2a2110;
+          --ok: #4ade80;
+          --ok-bg: #0f2a1a;
+          --bad: #f87171;
+          --bad-bg: #2a1212;
+          --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.25);
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #0a1220;
+        --panel: #111b2e;
+        --ink: #e6ebf3;
+        --muted: #9aa6ba;
+        --line: #22304a;
+        --chip: #1a2740;
+        --accent: #f5c518;
+        --accent-ink: #0b1f3a;
+        --warn: #fbbf24;
+        --warn-bg: #2a2110;
+        --ok: #4ade80;
+        --ok-bg: #0f2a1a;
+        --bad: #f87171;
+        --bad-bg: #2a1212;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.25);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.55 ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+      }
+      a {
+        color: inherit;
+      }
+      code {
+        font:
+          12.5px ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        background: var(--chip);
+        padding: 1px 5px;
+        border-radius: 4px;
+      }
+
+      header.top {
+        background: var(--navy);
+        color: #fff;
+        padding: 22px 24px 18px;
+        border-bottom: 4px solid var(--yellow);
+      }
+      .top-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .brand h1 {
+        margin: 0;
+        font-size: 24px;
+        letter-spacing: -0.01em;
+      }
+      .brand p {
+        margin: 4px 0 0;
+        color: #c7d2e3;
+        font-size: 14px;
+        max-width: 640px;
+      }
+      .top-actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .top-actions input {
+        width: 240px;
+        max-width: 60vw;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid #2c4366;
+        background: #13294a;
+        color: #fff;
+        font: inherit;
+      }
+      .top-actions input::placeholder {
+        color: #8da0bf;
+      }
+      .icon-btn {
+        background: #13294a;
+        color: #fff;
+        border: 1px solid #2c4366;
+        border-radius: 8px;
+        padding: 8px 10px;
+        cursor: pointer;
+        font: inherit;
+      }
+
+      .stats {
+        max-width: 1280px;
+        margin: 16px auto 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 8px;
+      }
+      .stat {
+        background: #13294a;
+        border: 1px solid #22395e;
+        border-radius: 10px;
+        padding: 8px 12px;
+      }
+      .stat b {
+        display: block;
+        font-size: 20px;
+        color: var(--yellow);
+        line-height: 1.2;
+      }
+      .stat span {
+        font-size: 12px;
+        color: #b8c5da;
+      }
+
+      .layout {
+        max-width: 1280px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 24px;
+        padding: 20px 24px 60px;
+      }
+      nav.side {
+        position: sticky;
+        top: 12px;
+        align-self: start;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      nav.side button {
+        text-align: left;
+        background: none;
+        border: 0;
+        padding: 9px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        color: var(--muted);
+        font: inherit;
+        font-weight: 500;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      nav.side button:hover {
+        background: var(--chip);
+        color: var(--ink);
+      }
+      nav.side button.active {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+      nav.side .num {
+        font:
+          11px ui-monospace,
+          monospace;
+        opacity: 0.7;
+        width: 18px;
+      }
+
+      section.view {
+        display: none;
+      }
+      section.view.active {
+        display: block;
+      }
+      section.view > h2 {
+        margin: 0 0 4px;
+        font-size: 22px;
+        letter-spacing: -0.01em;
+      }
+      .lede {
+        color: var(--muted);
+        margin: 0 0 18px;
+        max-width: 820px;
+      }
+      .doclink {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .doclink a {
+        color: var(--ink);
+      }
+
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: var(--shadow);
+        margin-bottom: 18px;
+      }
+      .panel h3 {
+        margin: 0 0 10px;
+        font-size: 16px;
+      }
+      .diagram {
+        overflow-x: auto;
+        padding: 6px 0;
+      }
+      .diagram pre.mermaid {
+        margin: 0;
+        background: none;
+        text-align: center;
+        font-size: 13px;
+      }
+      .diagram svg {
+        max-width: 100%;
+        height: auto;
+      }
+
+      .grid {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px;
+        cursor: pointer;
+        box-shadow: var(--shadow);
+        transition:
+          transform 0.12s ease,
+          border-color 0.12s ease;
+        text-align: left;
+        font: inherit;
+        color: inherit;
+      }
+      .card:hover {
+        transform: translateY(-1px);
+        border-color: var(--accent);
+      }
+      .card.selected {
+        outline: 2px solid var(--yellow);
+        outline-offset: 1px;
+      }
+      .card h4 {
+        margin: 0 0 4px;
+        font-size: 15px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13.5px;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 8px;
+      }
+      .tag {
+        font-size: 11px;
+        background: var(--chip);
+        color: var(--muted);
+        padding: 2px 7px;
+        border-radius: 999px;
+      }
+      .tag.ai {
+        background: var(--yellow);
+        color: var(--navy);
+        font-weight: 600;
+      }
+      .tag.pub {
+        background: var(--ok-bg);
+        color: var(--ok);
+      }
+      .tag.adm {
+        background: var(--bad-bg);
+        color: var(--bad);
+      }
+      .tag.ro {
+        background: var(--ok-bg);
+        color: var(--ok);
+      }
+      .tag.gated {
+        background: var(--warn-bg);
+        color: var(--warn);
+      }
+
+      .detail {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--yellow);
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin: 14px 0 18px;
+        box-shadow: var(--shadow);
+      }
+      .detail h3 {
+        margin: 0 0 6px;
+      }
+      .detail dl {
+        display: grid;
+        grid-template-columns: 140px 1fr;
+        gap: 6px 14px;
+        margin: 10px 0 0;
+        font-size: 14px;
+      }
+      .detail dt {
+        color: var(--muted);
+      }
+      .detail dd {
+        margin: 0;
+      }
+      .hint {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 0 0 10px;
+      }
+
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .filters button {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        color: var(--ink);
+        padding: 5px 11px;
+        border-radius: 999px;
+        cursor: pointer;
+        font: inherit;
+        font-size: 13px;
+      }
+      .filters button.on {
+        background: var(--accent);
+        color: var(--accent-ink);
+        border-color: var(--accent);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      th {
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 12.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      .agents {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+      .agent {
+        border-radius: 14px;
+        padding: 16px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        box-shadow: var(--shadow);
+      }
+      .agent .emoji {
+        font-size: 30px;
+      }
+      .agent h3 {
+        margin: 4px 0 2px;
+      }
+      .agent .role {
+        color: var(--muted);
+        font-size: 13.5px;
+        margin-bottom: 10px;
+      }
+      .agent ul {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 14px;
+      }
+      .agent.baxter {
+        border-top: 4px solid var(--navy);
+      }
+      .agent.sam {
+        border-top: 4px solid #7c3aed;
+      }
+      .agent.dexter {
+        border-top: 4px solid #0891b2;
+      }
+
+      .sev {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .sev.high {
+        background: var(--bad-bg);
+        color: var(--bad);
+      }
+      .sev.med {
+        background: var(--warn-bg);
+        color: var(--warn);
+      }
+      .sev.low {
+        background: var(--chip);
+        color: var(--muted);
+      }
+
+      .no-results {
+        display: none;
+        color: var(--muted);
+        padding: 20px;
+        text-align: center;
+      }
+      .offline-note {
+        display: none;
+        font-size: 13px;
+        color: var(--warn);
+        background: var(--warn-bg);
+        padding: 8px 12px;
+        border-radius: 8px;
+        margin-bottom: 12px;
+      }
+
+      @media (max-width: 860px) {
+        .layout {
+          grid-template-columns: 1fr;
+          padding: 16px;
+        }
+        nav.side {
+          position: static;
+          flex-direction: row;
+          overflow-x: auto;
+          gap: 4px;
+          padding-bottom: 4px;
+        }
+        nav.side button {
+          white-space: nowrap;
+        }
+        .detail dl {
+          grid-template-columns: 1fr;
+        }
+        header.top {
+          padding: 18px 16px 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="top-inner">
+        <div class="brand">
+          <h1>Baxter Architecture Map</h1>
+          <p>
+            Acton ADU's internal platform — employee tools, the AI team (Baxter, Sam, Dexter),
+            integrations, infrastructure and data. Click any card for details; every section links
+            to the Markdown file with the full write-up.
+          </p>
+        </div>
+        <div class="top-actions">
+          <input
+            id="search"
+            type="search"
+            placeholder="Filter cards… (e.g. Slack, GHL)"
+            aria-label="Filter cards"
+          />
+          <button class="icon-btn" id="theme" title="Toggle light/dark" aria-label="Toggle theme">
+            ◐
+          </button>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>114</b><span>page routes</span></div>
+        <div class="stat"><b>226</b><span>API routes</span></div>
+        <div class="stat"><b>~210</b><span>DB tables</span></div>
+        <div class="stat"><b>88</b><span>migrations</span></div>
+        <div class="stat"><b>3</b><span>AI agents</span></div>
+        <div class="stat"><b>~90</b><span>agent tools</span></div>
+        <div class="stat"><b>13</b><span>live integrations</span></div>
+        <div class="stat"><b>18</b><span>job types</span></div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav class="side" id="nav" aria-label="Sections"></nav>
+      <main id="main">
+        <div class="offline-note" id="offline">
+          Diagrams need an internet connection (Mermaid is loaded from a CDN). Cards and tables
+          still work offline.
+        </div>
+
+        <!-- OVERVIEW -->
+        <section class="view" data-view="overview" data-title="Whole system" data-num="00">
+          <h2>The whole system</h2>
+          <p class="lede">
+            Baxter is a Next.js 16 app on Vercel with a Slack bot, one Supabase database, a
+            background job queue, ~15 employee tools and an AI team. It reads from the company's
+            operating systems and gates every consequential write behind a human.
+          </p>
+          <div class="panel">
+            <div class="diagram">
+              <pre class="mermaid">
+flowchart TB
+  subgraph Users["Who uses it"]
+    EMP["Employees · web + phone PWAs"]
+    SLK["Employees in Slack"]
+    LEAD["CEO / COO · approvals"]
+    PUB["Public · design site, tours, surveys"]
+  end
+  subgraph App["Baxter app — Next.js 16 on Vercel"]
+    subgraph Tools["Employee tools"]
+      T1["Property Research"]
+      T2["PEM NEAT"]
+      T3["Customer Center"]
+      T4["Project Setup"]
+      T5["Inspections · Receipts · Inventory"]
+      T8["Reports"]
+      T9["Knowledge Center"]
+      T10["Configurator · Tours · Surveys"]
+    end
+    subgraph AITeam["AI team"]
+      BAX["Baxter · orchestrator"]
+      SAM["Sam · HR/ops"]
+      DEX["Dexter · reporting"]
+    end
+    JOBS["Job queue + 2-min cron"]
+  end
+  DB[("Supabase · Postgres · pgvector · Storage")]
+  subgraph Ext["Outside systems"]
+    LLM["OpenAI · Anthropic"]
+    JT["JobTread"]
+    GHL["GoHighLevel"]
+    GW["Google Workspace + Maps"]
+    BHR["BambooHR"]
+    PROP["RentCast · GIS · FEMA · CAL FIRE"]
+  end
+  EMP --> Tools
+  EMP --> BAX
+  SLK --> BAX
+  LEAD --> SAM
+  PUB --> T10
+  BAX --> SAM
+  BAX --> DEX
+  Tools <--> DB
+  AITeam <--> DB
+  JOBS <--> DB
+  AITeam --> LLM
+  DEX --> JT
+  T8 --> JT
+  BAX --> GHL
+  T2 --> GHL
+  T9 --> GW
+  T4 --> GW
+  SAM --> BHR
+  T1 --> PROP
+      </pre>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Design principles</h3>
+            <div class="table-wrap">
+              <table>
+                <tr>
+                  <th>Principle</th>
+                  <th>What it means in practice</th>
+                </tr>
+                <tr>
+                  <td>One queue for slow work</td>
+                  <td>
+                    Everything async is a row in <code>report_jobs</code>, started with
+                    <code>after()</code>, swept by the cron every 2 minutes.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Read-mostly integrations</td>
+                  <td>
+                    JobTread is read-only; BambooHR read by default; GoHighLevel writes need
+                    confirmation.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Humans approve consequential AI actions</td>
+                  <td>
+                    Sam proposes; CEO/COO approve; approvals are bound to a SHA-256 of the exact
+                    payload.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Deterministic numbers</td>
+                  <td>
+                    Dexter writes report definitions; <code>compute.ts</code> calculates every
+                    figure.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Live health drives claims</td>
+                  <td>Baxter only advertises capabilities whose connectors are healthy.</td>
+                </tr>
+                <tr>
+                  <td>DB holds AI config, code holds guardrails</td>
+                  <td>
+                    Governance text and agent configs are versioned in the database; protected rules
+                    are fixed in code.
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <p class="doclink">
+            Full write-up:
+            <a href="00-overview/system-at-a-glance.md">00-overview/system-at-a-glance.md</a> ·
+            <a href="00-overview/glossary.md">glossary</a>
+          </p>
+        </section>
+
+        <!-- AI TEAM -->
+        <section class="view" data-view="ai" data-title="AI team" data-num="01">
+          <h2>The AI team</h2>
+          <p class="lede">
+            Employees only talk to Baxter. Baxter answers from company knowledge and live sources,
+            or delegates to a specialist. Specialists run tools in a bounded loop; anything with
+            real-world effect becomes an approval.
+          </p>
+          <div class="agents">
+            <div class="agent baxter">
+              <div class="emoji">🐱</div>
+              <h3>Baxter</h3>
+              <div class="role">Orchestrator · "AI CEO" · Executive Office</div>
+              <ul>
+                <li>Model from env — OpenAI <code>gpt-4o-mini</code> by default</li>
+                <li>Answers from Knowledge, Rulebook, GHL, PEM NEATs, Master Project Log, Slack</li>
+                <li>No tools of its own — delegates</li>
+                <li>Web chat + Slack DMs, mentions, slash commands</li>
+              </ul>
+            </div>
+            <div class="agent sam">
+              <div class="emoji">🐈‍⬛</div>
+              <h3>Sam</h3>
+              <div class="role">HR, Administration &amp; Legal Operations Coordinator</div>
+              <ul>
+                <li>Claude <code>claude-opus-5-5</code> · sensitivity confidential</li>
+                <li>
+                  ~30 tools: ops workflows, BambooHR (read), HR lifecycle, package kit &amp; QA
+                </li>
+                <li>Never payroll, finance or subcontractors</li>
+                <li>DMs only · admins only until HR staff granted</li>
+                <li>Real actions need CEO/COO approval</li>
+              </ul>
+            </div>
+            <div class="agent dexter">
+              <div class="emoji">🐶</div>
+              <h3>Dexter</h3>
+              <div class="role">AI Reporting &amp; Data Analytics Specialist</div>
+              <ul>
+                <li>Claude <code>claude-opus-5-5</code> · sensitivity internal</li>
+                <li>~60 tools: reports, catalog, groups, metrics, financial, sync, live job</li>
+                <li>JobTread is read-only for Dexter</li>
+                <li>Writes report definitions; engine computes numbers</li>
+              </ul>
+            </div>
+          </div>
+          <div class="panel" style="margin-top: 18px">
+            <h3>Routing: who answers?</h3>
+            <div class="diagram">
+              <pre class="mermaid">
+flowchart TD
+  Q["Question reaches Baxter"] --> ORG{"Org stage"}
+  ORG -- "who is Sam? / roster" --> REG["Answer from live registry · no LLM"]
+  ORG -- "ambiguous name" --> CL["Clarifying question"]
+  ORG -- "task / none" --> DEL{"Delegation stage"}
+  DEL -- "explicit: ask Sam…" --> T["Target agent"]
+  DEL --> SC["Rules score · keywords + examples"]
+  SC -- "≥ 0.6" --> T
+  SC -- "< 0.15" --> BAX["Baxter answers itself"]
+  SC -- "borderline" --> AIR["LLM tie-break · can split request"]
+  AIR --> T
+  AIR --> BAX
+  T --> CHK{"Access checks"}
+  CHK -- ok --> EXE["Executor loop · ≤5 tools/turn · budget limits"]
+  CHK -- denied --> DENY["Polite denial"]
+      </pre>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Approvals &amp; what Sam can actually do</h3>
+            <div class="diagram">
+              <pre class="mermaid">
+flowchart LR
+  SAM["Sam proposes"] --> OA[("ops_actions · pending_approval")]
+  OA --> SLACK["Leadership Slack channel buttons"]
+  OA --> STUDIO["/ai/operations → Approvals"]
+  SLACK --> AP{"CEO / COO approve"}
+  STUDIO --> AP
+  AP -->|"payload hash matches"| EX["Execute"]
+  EX --> E1["Gmail send"]
+  EX --> E2["Slack DM"]
+  EX --> E3["Calendar event"]
+  EX --> E4["Drive upload"]
+  EX --> E5["DocuSign"]
+  EX --> E6["BambooHR write · if enabled"]
+  EX --> E7["Start / advance workflow"]
+      </pre>
+            </div>
+          </div>
+          <p class="doclink">
+            Full write-up: <a href="01-ai-assistants/README.md">01-ai-assistants/</a> ·
+            <a href="01-ai-assistants/sam.md">sam.md</a> ·
+            <a href="01-ai-assistants/dexter.md">dexter.md</a> ·
+            <a href="01-ai-assistants/approvals-and-safety.md">approvals-and-safety.md</a>
+          </p>
+        </section>
+
+        <!-- PIPELINE -->
+        <section class="view" data-view="pipeline" data-title="Answer pipeline" data-num="01">
+          <h2>How Baxter answers a question</h2>
+          <p class="lede">
+            One function, <code>answerBaxterQuestion()</code> in
+            <code>src/lib/baxter-ai/answer.ts</code>, handles web and Slack. It's a chain of early
+            returns — the first step that can answer, does.
+          </p>
+          <div class="panel">
+            <div class="diagram">
+              <pre class="mermaid">
+flowchart TD
+  IN["Question · web or Slack"] --> C1{"Command? /clear /help"}
+  C1 -- no --> C2["Load conversation · last 12 turns"]
+  C2 --> C3{"Safety + governance guards"}
+  C3 -- pass --> C5{"About the AI team?"}
+  C5 -- no --> C6{"Delegate to Sam / Dexter?"}
+  C6 -- no --> C7{"Capability help or GHL write?"}
+  C7 -- no --> C9["LLM question-type routing"]
+  C9 --> C12["Knowledge retrieval · keyword + lexical + semantic + structured"]
+  C12 --> C13["Evidence registry · PEM → Project Log → GHL → PEM NEATs → Rulebook → Dossier"]
+  C13 --> C14["Live Slack search"]
+  C14 --> C18["LLM answer · governance system prompt · evidence as data · JSON"]
+  C18 --> C19["Keep only cited sources → citations"]
+  C19 --> OUT["Answer saved · 👍/👎 feedback"]
+  C1 -- yes --> R["Early answer"]
+  C3 -- fail --> R
+  C5 -- yes --> R
+  C6 -- yes --> R
+  C7 -- yes --> R
+  C13 -- confident --> R
+      </pre>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>What Baxter knows</h3>
+            <div class="diagram">
+              <pre class="mermaid">
+flowchart LR
+  subgraph Indexed["Indexed in Supabase"]
+    D1["Google Drive · auto-approved"]
+    D2["Uploads · PDF DOCX XLSX CSV"]
+    D3["Manual entries"]
+    KU[("knowledge_units + embeddings")]
+  end
+  subgraph Live["Queried live"]
+    L1["GoHighLevel"]
+    L2["PEM NEATs"]
+    L3["Master Project Log"]
+    L4["Process Rulebook"]
+    L5["Slack search"]
+  end
+  D1 --> KU
+  D2 --> KU
+  D3 --> KU
+  KU --> A["Answer"]
+  L1 --> A
+  L2 --> A
+  L3 --> A
+  L4 --> A
+  L5 --> A
+      </pre>
+            </div>
+          </div>
+          <p class="doclink">
+            Full write-up:
+            <a href="01-ai-assistants/baxter-answer-pipeline.md">baxter-answer-pipeline.md</a> ·
+            <a href="01-ai-assistants/knowledge-and-retrieval.md">knowledge-and-retrieval.md</a> ·
+            <a href="01-ai-assistants/governance.md">governance.md</a>
+          </p>
+        </section>
+
+        <!-- TOOLS -->
+        <section class="view" data-view="tools" data-title="Tools & modules" data-num="02">
+          <h2>Employee tools</h2>
+          <p class="lede">
+            Every tool shares login, navigation, the job queue, Supabase and Baxter chat. Click a
+            tool for routes, tables, data sources and gaps.
+          </p>
+          <div class="filters" id="toolFilters"></div>
+          <div id="toolDetail"></div>
+          <div class="grid" id="toolGrid"></div>
+          <div class="panel" style="margin-top: 18px">
+            <h3>How the tools feed each other</h3>
+            <div class="diagram">
+              <pre class="mermaid">
+flowchart LR
+  PR["Property Research"] -->|prep for| PEM["PEM NEAT"]
+  PEM -->|Sync to GHL| GHL[("GoHighLevel")]
+  GHL --> CC["Customer Center"]
+  PEM --> CC
+  GHL -->|Feasibility signed| PS["Project Setup"]
+  PS --> MPL[("Master Project Log")]
+  PS --> SL["Slack project channel"]
+  MPL -->|Open projects| RC["Receipts"]
+  MPL --> INS["Site Inspections"]
+  MPL --> INV["Inventory"]
+  CFG["Configurator quote"] --> GHL
+  JT[("JobTread")] --> REP["Reports / Dexter"]
+      </pre>
+            </div>
+          </div>
+          <p class="doclink">
+            Full write-up: <a href="02-tools-and-modules/README.md">02-tools-and-modules/</a> ·
+            <a href="06-api-and-routes/page-routes.md">all page routes</a>
+          </p>
+        </section>
+
+        <!-- INTEGRATIONS -->
+        <section class="view" data-view="integrations" data-title="Integrations" data-num="03">
+          <h2>Integrations &amp; APIs</h2>
+          <p class="lede">
+            Every outside system Baxter talks to. Green = read-only, amber = writes behind a gate.
+          </p>
+          <div class="panel">
+            <div class="diagram">
+              <pre class="mermaid">
+flowchart LR
+  subgraph Baxter["Baxter"]
+    APP["App + API"]
+    AI["AI team"]
+  end
+  DB[("Supabase")]
+  APP <--> DB
+  AI --> OAI["OpenAI"]
+  AI --> ANT["Anthropic"]
+  APP --> JT["JobTread · read-only"]
+  APP <--> GHL["GoHighLevel · gated writes"]
+  APP <--> GW["Google Workspace"]
+  APP <--> BHR["BambooHR"]
+  APP <--> SL["Slack"]
+  APP --> RC["RentCast / ATTOM"]
+  APP --> GIS["County GIS · FEMA · CAL FIRE · OSM"]
+  APP --> GM["Google Maps"]
+  AI -. approved .-> DS["DocuSign"]
+      </pre>
+            </div>
+          </div>
+          <div id="intDetail"></div>
+          <div class="grid" id="intGrid"></div>
+          <p class="doclink" style="margin-top: 14px">
+            Full write-up: <a href="03-integrations/README.md">03-integrations/</a> ·
+            <a href="03-integrations/environment-variables.md">environment variables</a>
+          </p>
+        </section>
+
+        <!-- INFRA -->
+        <section class="view" data-view="infra" data-title="Infrastructure & jobs" data-num="04">
+          <h2>Infrastructure &amp; background jobs</h2>
+          <p class="lede">
+            Vercel hosts the app and fires one cron every 2 minutes. All slow work goes through one
+            Postgres-backed queue.
+          </p>
+          <div class="panel">
+            <h3>Job queue</h3>
+            <div class="diagram">
+              <pre class="mermaid">
+flowchart LR
+  W["Web action"] --> Q[("report_jobs")]
+  S["Slack event"] --> Q
+  W -. "after()" .-> P["processJob"]
+  S -. "after()" .-> P
+  CRON["Vercel cron · every 2 min"] --> SCH["Schedulers · Drive sync, JobTread sync, Sam sweep, snapshots…"]
+  SCH --> Q
+  CRON --> PQ["processQueuedJobs · 10 per tick"]
+  Q --> PQ
+  PQ --> P
+  P --> H["Handler for 1 of 18 job types"]
+      </pre>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Login &amp; roles</h3>
+            <div class="diagram">
+              <pre class="mermaid">
+flowchart TD
+  REQ["Request"] --> PUB{"Public path?"}
+  PUB -- yes --> OK["Serve"]
+  PUB -- no --> SES{"Signed in?"}
+  SES -- no --> LOGIN["/login"]
+  SES -- yes --> ROLE{"Role"}
+  ROLE -- new_user --> PEND["/pending-access"]
+  ROLE -- "user / admin / super_admin" --> PAGE["Page + feature checks"]
+      </pre>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>18 job types</h3>
+            <div class="table-wrap">
+              <table id="jobsTable">
+                <tr>
+                  <th>Job type</th>
+                  <th>Module</th>
+                  <th>Does</th>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <p class="doclink">
+            Full write-up: <a href="04-infrastructure/README.md">04-infrastructure/</a> ·
+            <a href="04-infrastructure/security.md">security</a> ·
+            <a href="04-infrastructure/deployment-and-testing.md">deployment &amp; testing</a>
+          </p>
+        </section>
+
+        <!-- DATA -->
+        <section class="view" data-view="data" data-title="Data" data-num="05">
+          <h2>The database</h2>
+          <p class="lede">
+            One Supabase Postgres database, ~210 tables, 88 hand-applied migrations. For a live
+            interactive ERD, sign in as admin and open <code>/admin/schema</code>.
+          </p>
+          <div class="panel">
+            <h3>Domains</h3>
+            <div class="diagram">
+              <pre class="mermaid">
+flowchart TB
+  P[("profiles · departments")]
+  Q[("report_jobs")]
+  subgraph Sales["Sales & property"]
+    R["reports + children"]
+    PEM["pem_neats"]
+    CFG["configurator_*"]
+    GHLT["ghl_*"]
+  end
+  subgraph Know["Knowledge & Baxter"]
+    KE["knowledge_* · vectors"]
+    BC["baxter_conversations · messages"]
+    GOV["governance_* · rulebook · monitoring"]
+    GG["google_* · slack_* · global_search_*"]
+  end
+  subgraph AIW["AI workforce"]
+    AI["ai_* · agents, tasks, approvals"]
+    OPS["ops_* · Sam"]
+    BHR["bamboohr_*"]
+  end
+  subgraph Rep["Reporting"]
+    JT["jt_* · JobTread cache"]
+    BI["bi_* · reports, metrics, rules, financial"]
+  end
+  subgraph Field["Field tools"]
+    EJ["expense_jobs"]
+    RC["receipts · inventory_*"]
+    INS["site_inspection_*"]
+    TR["tours · surveys · project_setup_*"]
+  end
+  P --- Sales
+  P --- Know
+  P --- AIW
+  P --- Rep
+  P --- Field
+  JT --> BI
+  AI --> OPS
+  EJ --> RC
+  EJ --> INS
+      </pre>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>How it grew</h3>
+            <div class="diagram">
+              <pre class="mermaid">
+timeline
+  title Baxter by migration
+  001–005 : Property Research : job queue, roles
+  006–021 : Knowledge + Baxter chat : Drive, Slack, pgvector, GHL
+  022–043 : Rulebook, monitoring : PEM NEAT : Project Setup : governance
+  044–066 : Receipts, Inspections : Inventory, Tours, Surveys
+  067–070 : AI workforce : JobTread + Reports
+  071–082 : Sam Ops, BambooHR : Search, metrics : HR lifecycle
+  083–088 : Financial reporting : Configurator : Sam kit
+      </pre>
+            </div>
+          </div>
+          <p class="doclink">
+            Full write-up: <a href="05-data/README.md">05-data/</a> ·
+            <a href="05-data/tables-by-domain.md">tables by domain</a> ·
+            <a href="05-data/migration-timeline.md">migration timeline</a>
+          </p>
+        </section>
+
+        <!-- RISKS -->
+        <section class="view" data-view="risks" data-title="Risks & gaps" data-num="07">
+          <h2>Known risks &amp; gaps</h2>
+          <p class="lede">
+            Point-in-time findings from the December 2026 audit. Re-verify before acting.
+          </p>
+          <div class="panel">
+            <div class="table-wrap">
+              <table id="riskTable">
+                <tr>
+                  <th>Severity</th>
+                  <th>Finding</th>
+                  <th>Why it matters</th>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <p class="doclink">
+            Full write-up:
+            <a href="07-status-and-risks/known-gaps-and-risks.md">known-gaps-and-risks.md</a> ·
+            <a href="07-status-and-risks/pending-migrations.md">pending-migrations.md</a>
+          </p>
+        </section>
+
+        <div class="no-results" id="noResults">No cards match that filter in this section.</div>
+      </main>
+    </div>
+
+    <script>
+      /* ---------- data ---------- */
+      const TOOLS = [
+        {
+          name: "Ask Baxter + Dashboard",
+          cat: "Knowledge & AI",
+          route: "/",
+          desc: "Tool cards and the Baxter chat panel.",
+          ai: true,
+          tables:
+            "baxter_conversations, baxter_messages, baxter_message_sources, baxter_message_feedback",
+          data: "Knowledge, GHL, PEM NEATs, Master Project Log, Slack",
+          doc: "01-ai-assistants/baxter-answer-pipeline.md",
+        },
+        {
+          name: "Property Research",
+          cat: "Sales",
+          route: "/property-research",
+          desc: "Address → PEM-prep property brief: parcel, zoning, ADU rules, hazards, hydrants, imagery, AI narrative.",
+          ai: true,
+          tables: "reports + 7 child tables, jurisdiction_rules, provider_call_logs",
+          data: "RentCast, ATTOM, Google Maps, San José & Santa Clara GIS, FEMA, CAL FIRE, OSM",
+          slack: "/property",
+          gaps: "Fake progress bar; mock mode on by default outside prod; Santa Clara County only",
+          doc: "02-tools-and-modules/property-research.md",
+        },
+        {
+          name: "PEM NEAT",
+          cat: "Sales",
+          route: "/pem-neats",
+          desc: "Sales-meeting transcript → Notes, Email, graded Assessment, intelligence, handoff fields; Sync to GHL.",
+          ai: true,
+          tables: "pem_neats, pem_neat_generations",
+          data: "OpenAI (~6 calls), GoHighLevel webhook",
+          slack: "/pem",
+          gaps: "All users can read all transcripts",
+          doc: "02-tools-and-modules/pem-neat.md",
+        },
+        {
+          name: "Customer Center",
+          cat: "Sales",
+          route: "/customers/lookup",
+          desc: "One read-only dossier per customer: GHL contact, opportunities, conversations, PEM NEATs, project links.",
+          tables: "none (assembled live)",
+          data: "GoHighLevel, PEM NEAT, Project Setup",
+          doc: "02-tools-and-modules/customer-center.md",
+        },
+        {
+          name: "Configurator",
+          cat: "Sales",
+          route: "/configurator · /design (public)",
+          desc: "Rebuild of design.actonadu.com: catalog, regional pricing, immutable releases, quotes into GHL.",
+          admin: true,
+          pub: true,
+          tables: "configurator_documents, configurator_releases, configurator_assets",
+          data: "GHL forms + custom fields, Can I Build, GTM",
+          gaps: "DNS not switched; GHL write-back off; fonts missing",
+          doc: "02-tools-and-modules/configurator.md",
+        },
+        {
+          name: "New Project Setup",
+          cat: "Projects & field",
+          route: "/projects/setup",
+          desc: "Signed feasibility → project #, Master Project Log row, Drive folder, Charter List, Slack channel, kickoff post.",
+          tables: "project_setup_runs, project_setup_steps, project_setup_settings",
+          data: "GoHighLevel, Google Drive & Sheets, Slack",
+          slack: "/new-project",
+          doc: "02-tools-and-modules/project-setup.md",
+        },
+        {
+          name: "Site Inspections",
+          cat: "Projects & field",
+          route: "/inspections",
+          desc: "Field checklists with photo/video (resumable upload), AI transcription & summaries, PDF/ZIP export. PWA.",
+          ai: true,
+          tables:
+            "inspection_template_* (5), site_inspections, _responses, _media, _item_summaries",
+          data: "OpenAI, Google Street View, ffmpeg",
+          gaps: "Anyone can delete any inspection; no media retention",
+          doc: "02-tools-and-modules/site-inspections.md",
+        },
+        {
+          name: "Receipt Log",
+          cat: "Projects & field",
+          route: "/receipts",
+          desc: "Photo a receipt on your phone and attach it to a job; AI extraction, duplicate detection, CSV. PWA.",
+          ai: true,
+          tables: "receipts, expense_jobs",
+          data: "OpenAI vision, Master Project Log sheet",
+          doc: "02-tools-and-modules/receipts-and-inventory.md",
+        },
+        {
+          name: "Inventory",
+          cat: "Projects & field",
+          route: "/inventory",
+          desc: "Track ordered materials and storage location; import build.com / Ferguson order PDFs.",
+          ai: true,
+          tables: "inventory_orders, inventory_items, inventory_statuses, inventory_storage_states",
+          data: "PDF text layer, OpenAI vision fallback",
+          doc: "02-tools-and-modules/receipts-and-inventory.md",
+        },
+        {
+          name: "Tours (360°)",
+          cat: "Projects & field",
+          route: "/tours · /tour/[slug] · /embed/[slug]",
+          desc: "Panorama virtual tours with hotspots; public viewer and website embed.",
+          pub: true,
+          tables: "tours, scenes, hotspots",
+          data: "Photo Sphere Viewer, storage bucket tour-panoramas",
+          doc: "02-tools-and-modules/tours-and-surveys.md",
+        },
+        {
+          name: "Surveys",
+          cat: "People & ops",
+          route: "/surveys · /s/[token]",
+          desc: "Link-shared surveys (rating, text, dropdown, multi-select), PDF/XLSX export, share to Slack.",
+          pub: true,
+          tables: "surveys, survey_questions, survey_responses, survey_answers",
+          data: "Slack",
+          doc: "02-tools-and-modules/tours-and-surveys.md",
+        },
+        {
+          name: "Reports (Dexter)",
+          cat: "Reporting",
+          route: "/reports",
+          desc: "JobTread reporting: saved reports, groups, Metric Library, financials, drill-downs, Create with Dexter.",
+          ai: true,
+          tables: "jt_* (cache), bi_* (reports, metrics, rules, snapshots, alerts)",
+          data: "JobTread (read-only)",
+          gaps: "1,000-row cap; 2 of 77 budgets imported; commissions projected only",
+          doc: "02-tools-and-modules/reports-and-dexter.md",
+        },
+        {
+          name: "Sam Operations Studio",
+          cat: "People & ops",
+          route: "/ai/operations",
+          desc: "HR workflows, staff lifecycle, package & QA, employees (BambooHR), contracts, insurance, approvals.",
+          ai: true,
+          tables: "ops_* (~45 tables), bamboohr_*",
+          data: "BambooHR, Gmail, Calendar, Drive, DocuSign, Slack",
+          doc: "01-ai-assistants/sam.md",
+        },
+        {
+          name: "Knowledge Center",
+          cat: "Knowledge & AI",
+          route: "/knowledge",
+          desc: "Approved company knowledge Baxter answers from; employees submit drafts, admins approve.",
+          ai: true,
+          tables: "knowledge_entries, _revisions, _sources, _uploads, knowledge_units",
+          data: "Google Drive, uploads",
+          doc: "02-tools-and-modules/knowledge-center.md",
+        },
+        {
+          name: "AI Workspace / Office",
+          cat: "Knowledge & AI",
+          route: "/ai",
+          desc: "Animated office, Agent Studio, tasks, approvals, mission control, agent knowledge.",
+          ai: true,
+          tables: "ai_* (17 tables)",
+          data: "OpenAI, Anthropic",
+          doc: "01-ai-assistants/ai-office.md",
+        },
+        {
+          name: "Global Search ⌘K",
+          cat: "Knowledge & AI",
+          route: "⌘K anywhere",
+          desc: "Streams results across tools, reports, GHL, JobTread, BambooHR, knowledge, inventory, inspections. No LLM.",
+          tables: "global_search_index, _providers, _synonyms, _recents",
+          data: "All connected sources",
+          doc: "01-ai-assistants/knowledge-and-retrieval.md",
+        },
+        {
+          name: "QR Code",
+          cat: "Utilities",
+          route: "/tools/qr",
+          desc: "QR code generator.",
+          tables: "—",
+          data: "—",
+          doc: "02-tools-and-modules/README.md",
+        },
+        {
+          name: "Admin console",
+          cat: "Utilities",
+          route: "/admin/*",
+          desc: "Governance, rulebook, evals, connectors, Slack, users, live schema ERD, branding, search.",
+          admin: true,
+          tables: "many",
+          data: "All connectors",
+          doc: "02-tools-and-modules/admin-console.md",
+        },
+      ];
+
+      const INTS = [
+        {
+          name: "Supabase",
+          purpose: "System of record: Postgres, Auth, Storage, pgvector.",
+          auth: "Anon key + service-role key",
+          dir: "read/write",
+          mode: "core",
+          code: "src/lib/supabase/",
+          env: "NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY",
+          doc: "05-data/README.md",
+        },
+        {
+          name: "Vercel",
+          purpose: "Hosting and the single 2-minute cron.",
+          auth: "Bearer CRON_SECRET",
+          dir: "inbound cron",
+          mode: "core",
+          code: "vercel.json",
+          env: "CRON_SECRET",
+          doc: "04-infrastructure/README.md",
+        },
+        {
+          name: "OpenAI",
+          purpose:
+            "Baxter chat (default), routing, embeddings, vision, PEM NEAT, transcription. Required even when Baxter uses Anthropic.",
+          auth: "API key",
+          dir: "outbound",
+          mode: "ai",
+          code: "src/lib/baxter-ai/, src/lib/openai/",
+          env: "OPENAI_API_KEY, BAXTER_* models",
+          doc: "03-integrations/llm-providers.md",
+        },
+        {
+          name: "Anthropic",
+          purpose:
+            "Sam & Dexter (claude-opus-5-5); optional Baxter chat provider; report attachments.",
+          auth: "API key",
+          dir: "outbound",
+          mode: "ai",
+          code: "src/lib/agents/models.ts",
+          env: "ANTHROPIC_API_KEY, BAXTER_ANTHROPIC_MODEL",
+          doc: "03-integrations/llm-providers.md",
+        },
+        {
+          name: "Slack",
+          purpose:
+            "Chat with Baxter, slash commands, approval buttons, live Slack search for answers.",
+          auth: "Bot token + HMAC signing; optional user OAuth",
+          dir: "both",
+          mode: "gated",
+          code: "src/lib/slack/",
+          env: "SLACK_BOT_TOKEN, SLACK_SIGNING_SECRET, SLACK_ALLOWED_TEAM_IDS…",
+          doc: "03-integrations/slack.md",
+        },
+        {
+          name: "Google Workspace",
+          purpose:
+            "Drive knowledge sync, Master Project Log sheet, Project Setup folders, Gmail/Calendar/Drive for approved Sam actions.",
+          auth: "OAuth as baxter@actonadu.com (default)",
+          dir: "both",
+          mode: "gated",
+          code: "src/lib/connectors/google/",
+          env: "GOOGLE_OAUTH_*, GOOGLE_TOKEN_ENCRYPTION_KEY",
+          doc: "03-integrations/google-workspace.md",
+        },
+        {
+          name: "Google Maps",
+          purpose: "Address autocomplete, geocode, Static Maps parcel overlay, Street View.",
+          auth: "API key",
+          dir: "outbound",
+          mode: "ro",
+          code: "src/lib/address/, src/lib/providers/google/",
+          env: "NEXT_PUBLIC_GOOGLE_MAPS_API_KEY, GOOGLE_MAPS_SERVER_API_KEY",
+          doc: "03-integrations/google-workspace.md",
+        },
+        {
+          name: "GoHighLevel",
+          purpose:
+            "CRM reads for answers & Customer Center; confirmed writes; PEM NEAT + Configurator sync.",
+          auth: "Private Integration Token or OAuth",
+          dir: "read + gated writes",
+          mode: "gated",
+          code: "src/lib/connectors/ghl/",
+          env: "ENABLE_GHL_INTEGRATION, GHL_*",
+          doc: "03-integrations/gohighlevel.md",
+        },
+        {
+          name: "JobTread",
+          purpose:
+            "Jobs, budgets, cost items, documents, payments, time entries → reporting cache and live job answers.",
+          auth: "Grant key",
+          dir: "read-only (enforced)",
+          mode: "ro",
+          code: "src/lib/jobtread/",
+          env: "JOBTREAD_GRANT_KEY, JOBTREAD_ORGANIZATION_ID…",
+          doc: "03-integrations/jobtread.md",
+        },
+        {
+          name: "BambooHR",
+          purpose: "Employee profiles & onboarding status for Sam.",
+          auth: "Per-user OAuth",
+          dir: "read; writes behind flag + approval",
+          mode: "gated",
+          code: "src/lib/bamboohr/",
+          env: "BAMBOOHR_*",
+          doc: "03-integrations/bamboohr.md",
+        },
+        {
+          name: "RentCast / ATTOM",
+          purpose: "Property facts, owner, value for Property Research (ATTOM optional).",
+          auth: "API keys",
+          dir: "outbound",
+          mode: "ro",
+          code: "src/lib/providers/rentcast, attom",
+          env: "RENTCAST_API_KEY, ATTOM_API_KEY",
+          doc: "03-integrations/property-data-providers.md",
+        },
+        {
+          name: "County GIS · FEMA · CAL FIRE · OSM",
+          purpose: "Parcels, zoning, flood & fire hazard, hydrants.",
+          auth: "Public",
+          dir: "outbound",
+          mode: "ro",
+          code: "src/lib/connectors/california/, src/lib/providers/hazards, hydrants",
+          env: "—",
+          doc: "03-integrations/property-data-providers.md",
+        },
+        {
+          name: "DocuSign",
+          purpose: "Signature requests — only as an approved Sam ops action.",
+          auth: "—",
+          dir: "outbound",
+          mode: "gated",
+          code: "src/lib/ops/actions.ts",
+          env: "—",
+          doc: "01-ai-assistants/approvals-and-safety.md",
+        },
+        {
+          name: "Buildertrend · Domo",
+          purpose: "Shown as 'Coming soon' on connector health — not implemented.",
+          auth: "—",
+          dir: "—",
+          mode: "future",
+          code: "src/lib/connectors/registry.ts",
+          env: "—",
+          doc: "03-integrations/README.md",
+        },
+      ];
+
+      const JOBS = [
+        ["property_research", "Property Research", "Provider lookups + narrative"],
+        ["slack_completion_notification", "Property Research", "Post 'report ready' to Slack"],
+        ["slack_baxter_reply", "Baxter", "Answer a Slack message"],
+        ["google_knowledge_sync", "Knowledge", "Sync Drive sources"],
+        ["knowledge_drive_ingest", "Knowledge", "Employee one-time Drive import"],
+        ["baxter_monitor_sweep", "Monitoring", "Compare GHL to Rulebook"],
+        ["baxter_alert_delivery", "Monitoring", "Deliver findings"],
+        ["slack_monitoring_reaction", "Monitoring", "Reactions on findings"],
+        ["pem_neat_generate", "PEM NEAT", "Multi-stage generation"],
+        ["project_setup", "Project Setup", "Execute setup steps"],
+        ["expense_jobs_sync", "Receipts", "Refresh project list"],
+        ["site_inspection_ai", "Inspections", "Transcribe + summarize"],
+        ["site_inspection_pdf_export", "Inspections", "Render PDF"],
+        ["site_inspection_street_view_backfill", "Inspections", "Cover photos"],
+        ["inventory_order_import", "Inventory", "Parse supplier PDF"],
+        ["ai_agent_task", "AI Workforce", "Long Sam/Dexter work"],
+        ["jobtread_sync", "Reports", "Sync JobTread → jt_*"],
+        ["sam_operations_sweep", "Sam Ops", "Reminders, due steps"],
+      ];
+
+      const RISKS = [
+        [
+          "high",
+          "OpenAI is a hard dependency",
+          "Routing, embeddings, vision are OpenAI-only; missing key breaks company answers even with Anthropic selected.",
+        ],
+        [
+          "high",
+          "One encryption key for all OAuth tokens",
+          "Changing GHL_TOKEN_ENCRYPTION_KEY breaks Google, GHL, Slack and BambooHR connections at once.",
+        ],
+        [
+          "high",
+          "Migrations applied by hand; several documented as not applied",
+          "Production schema can lag the code (067, 071–074, 082–088).",
+        ],
+        ["high", "No CI", "Nothing blocks a broken push to main."],
+        [
+          "med",
+          "Embedding failure fails the whole question",
+          "embedText runs outside the try block in semantic search.",
+        ],
+        [
+          "med",
+          "Retrieval loads the whole knowledge base per question",
+          "Latency and cost grow with content.",
+        ],
+        [
+          "med",
+          "In-memory rate limits & idempotency",
+          "Not shared across Vercel instances; public endpoints rely on them.",
+        ],
+        [
+          "med",
+          "Access gaps",
+          "All users read all PEM NEAT transcripts; anyone can delete any inspection.",
+        ],
+        ["med", "answer.ts is a ~1,850-line monolith", "Hard to change safely."],
+        [
+          "low",
+          "Half-built features",
+          "Process Monitoring UI hidden; Configurator not on its domain; financial reporting depends on 084; placeholder agent tools.",
+        ],
+        [
+          "low",
+          "Documentation drift",
+          "README migration list stops at 021; .env.example missing JobTread vars.",
+        ],
+      ];
+
+      /* ---------- nav ---------- */
+      const search = document.getElementById("search");
+      const views = [...document.querySelectorAll("section.view")];
+      const nav = document.getElementById("nav");
+      views.forEach((v, i) => {
+        const b = document.createElement("button");
+        b.innerHTML = `<span class="num">${v.dataset.num}</span>${v.dataset.title}`;
+        b.onclick = () => show(v.dataset.view);
+        b.dataset.view = v.dataset.view;
+        nav.appendChild(b);
+      });
+      function show(id) {
+        views.forEach((v) => v.classList.toggle("active", v.dataset.view === id));
+        [...nav.children].forEach((b) => b.classList.toggle("active", b.dataset.view === id));
+        try {
+          history.replaceState(null, "", "#" + id);
+        } catch (e) {}
+        renderDiagrams(document.querySelector(`section[data-view="${id}"]`));
+        applySearch();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* ---------- tools ---------- */
+      const toolGrid = document.getElementById("toolGrid");
+      const toolDetail = document.getElementById("toolDetail");
+      const cats = ["All", ...new Set(TOOLS.map((t) => t.cat))];
+      let toolCat = "All";
+      const tf = document.getElementById("toolFilters");
+      cats.forEach((c) => {
+        const b = document.createElement("button");
+        b.textContent = c;
+        if (c === "All") b.classList.add("on");
+        b.onclick = () => {
+          toolCat = c;
+          [...tf.children].forEach((x) => x.classList.toggle("on", x === b));
+          renderTools();
+        };
+        tf.appendChild(b);
+      });
+      function esc(s) {
+        return String(s).replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      }
+      function renderTools() {
+        toolGrid.innerHTML = "";
+        TOOLS.filter((t) => toolCat === "All" || t.cat === toolCat).forEach((t) => {
+          const c = document.createElement("button");
+          c.className = "card";
+          c.dataset.search = [t.name, t.desc, t.tables, t.data, t.cat].join(" ").toLowerCase();
+          c.innerHTML = `<h4>${esc(t.name)}</h4><p>${esc(t.desc)}</p><div class="tags"><span class="tag">${esc(t.cat)}</span>${t.ai ? '<span class="tag ai">AI</span>' : ""}${t.pub ? '<span class="tag pub">public page</span>' : ""}${t.admin ? '<span class="tag adm">admin</span>' : ""}</div>`;
+          c.onclick = () => {
+            [...toolGrid.children].forEach((x) => x.classList.remove("selected"));
+            c.classList.add("selected");
+            toolDetail.innerHTML = `<div class="detail"><h3>${esc(t.name)}</h3><p style="margin:0">${esc(t.desc)}</p><dl>
+        <dt>Route</dt><dd><code>${esc(t.route)}</code></dd>
+        <dt>Tables</dt><dd>${esc(t.tables)}</dd>
+        <dt>Data sources</dt><dd>${esc(t.data)}</dd>
+        ${t.slack ? `<dt>Slack</dt><dd><code>${esc(t.slack)}</code></dd>` : ""}
+        ${t.gaps ? `<dt>Known gaps</dt><dd>${esc(t.gaps)}</dd>` : ""}
+        <dt>Full doc</dt><dd><a href="${t.doc}">${t.doc}</a></dd></dl></div>`;
+          };
+          toolGrid.appendChild(c);
+        });
+        applySearch();
+      }
+      renderTools();
+
+      /* ---------- integrations ---------- */
+      const intGrid = document.getElementById("intGrid");
+      const intDetail = document.getElementById("intDetail");
+      const modeTag = {
+        core: '<span class="tag">core</span>',
+        ai: '<span class="tag ai">AI</span>',
+        ro: '<span class="tag ro">read-only</span>',
+        gated: '<span class="tag gated">gated writes</span>',
+        future: '<span class="tag">not built</span>',
+      };
+      INTS.forEach((it) => {
+        const c = document.createElement("button");
+        c.className = "card";
+        c.dataset.search = [it.name, it.purpose, it.code, it.env].join(" ").toLowerCase();
+        c.innerHTML = `<h4>${esc(it.name)}</h4><p>${esc(it.purpose)}</p><div class="tags">${modeTag[it.mode]}<span class="tag">${esc(it.dir)}</span></div>`;
+        c.onclick = () => {
+          [...intGrid.children].forEach((x) => x.classList.remove("selected"));
+          c.classList.add("selected");
+          intDetail.innerHTML = `<div class="detail"><h3>${esc(it.name)}</h3><p style="margin:0">${esc(it.purpose)}</p><dl>
+      <dt>Auth</dt><dd>${esc(it.auth)}</dd><dt>Direction</dt><dd>${esc(it.dir)}</dd>
+      <dt>Code</dt><dd><code>${esc(it.code)}</code></dd><dt>Env vars</dt><dd><code>${esc(it.env)}</code></dd>
+      <dt>Full doc</dt><dd><a href="${it.doc}">${it.doc}</a></dd></dl></div>`;
+        };
+        intGrid.appendChild(c);
+      });
+
+      /* ---------- tables ---------- */
+      const jt = document.getElementById("jobsTable");
+      JOBS.forEach(([a, b, c]) => {
+        const r = jt.insertRow();
+        r.innerHTML = `<td><code>${a}</code></td><td>${b}</td><td>${c}</td>`;
+        r.dataset.search = (a + " " + b + " " + c).toLowerCase();
+      });
+      const rt = document.getElementById("riskTable");
+      const sevLabel = { high: "High", med: "Medium", low: "Low" };
+      RISKS.forEach(([s, f, w]) => {
+        const r = rt.insertRow();
+        r.innerHTML = `<td><span class="sev ${s}">${sevLabel[s]}</span></td><td><b>${esc(f)}</b></td><td>${esc(w)}</td>`;
+        r.dataset.search = (f + " " + w).toLowerCase();
+      });
+
+      /* ---------- search ---------- */
+      function applySearch() {
+        const q = search.value.trim().toLowerCase();
+        const active = document.querySelector("section.view.active");
+        if (!active) return;
+        const items = active.querySelectorAll("[data-search]");
+        let shown = 0;
+        items.forEach((el) => {
+          const ok = !q || el.dataset.search.includes(q);
+          el.style.display = ok ? "" : "none";
+          if (ok) shown++;
+        });
+        document.getElementById("noResults").style.display =
+          q && items.length && !shown ? "block" : "none";
+      }
+      search.addEventListener("input", applySearch);
+
+      /* ---------- theme ---------- */
+      document.getElementById("theme").onclick = () => {
+        const root = document.documentElement;
+        const dark = root.dataset.theme
+          ? root.dataset.theme === "dark"
+          : matchMedia("(prefers-color-scheme: dark)").matches;
+        root.dataset.theme = dark ? "light" : "dark";
+        rerenderAll();
+      };
+
+      /* ---------- mermaid ---------- */
+      let mermaidLib = null;
+      const sources = new Map();
+      document.querySelectorAll("pre.mermaid").forEach((el, i) => {
+        el.id = "mm" + i;
+        sources.set(el.id, el.textContent);
+      });
+      function isDark() {
+        const t = document.documentElement.dataset.theme;
+        return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      }
+      function mermaidConfig() {
+        const d = isDark();
+        return {
+          startOnLoad: false,
+          securityLevel: "strict",
+          theme: "base",
+          flowchart: { htmlLabels: true, curve: "basis" },
+          themeVariables: d
+            ? {
+                primaryColor: "#1a2740",
+                primaryTextColor: "#e6ebf3",
+                primaryBorderColor: "#f5c518",
+                lineColor: "#9aa6ba",
+                secondaryColor: "#111b2e",
+                tertiaryColor: "#0f1a2c",
+                clusterBkg: "#0f1a2c",
+                clusterBorder: "#2c4366",
+                fontFamily: "ui-sans-serif, system-ui, sans-serif",
+                fontSize: "14px",
+              }
+            : {
+                primaryColor: "#eef3fb",
+                primaryTextColor: "#0b1f3a",
+                primaryBorderColor: "#0b1f3a",
+                lineColor: "#5b6475",
+                secondaryColor: "#fff8dc",
+                tertiaryColor: "#f8fafc",
+                clusterBkg: "#f8fafc",
+                clusterBorder: "#cfd7e3",
+                fontFamily: "ui-sans-serif, system-ui, sans-serif",
+                fontSize: "14px",
+              },
+        };
+      }
+      async function renderDiagrams(section) {
+        if (!mermaidLib || !section) return;
+        const nodes = [...section.querySelectorAll("pre.mermaid:not([data-processed])")];
+        if (nodes.length) {
+          try {
+            await mermaidLib.run({ nodes });
+          } catch (e) {
+            console.warn(e);
+          }
+        }
+      }
+      function rerenderAll() {
+        if (!mermaidLib) return;
+        mermaidLib.initialize(mermaidConfig());
+        document.querySelectorAll("pre.mermaid").forEach((el) => {
+          el.removeAttribute("data-processed");
+          el.innerHTML = "";
+          el.textContent = sources.get(el.id);
+        });
+        renderDiagrams(document.querySelector("section.view.active"));
+      }
+      import("https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs")
+        .then((m) => {
+          mermaidLib = m.default;
+          mermaidLib.initialize(mermaidConfig());
+          renderDiagrams(document.querySelector("section.view.active"));
+        })
+        .catch(() => {
+          document.getElementById("offline").style.display = "block";
+        });
+
+      const start = (location.hash || "").slice(1);
+      show(views.some((v) => v.dataset.view === start) ? start : "overview");
+    </script>
+  </body>
+</html>
